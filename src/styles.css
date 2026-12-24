@@ -2326,7 +2326,6 @@ body {
   height: 14px;
 }
 .listing-card :is(h2, h3, p) {
-  hyphens: auto;
   overflow-wrap: anywhere;
 }
 .listing-card :is(h2, h3) {
@@ -2415,6 +2414,12 @@ body {
     align-items: stretch;
     flex-direction: column;
     gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .listing-card :is(h2, h3, p) {
+    hyphens: auto;
   }
 }
 

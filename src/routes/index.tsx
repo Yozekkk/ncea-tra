@@ -22,6 +22,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { TikTokMark, TikTokSection, TIKTOK_CHANNELS } from "@/components/site/TikTokSection";
 import { SERVICE_ART } from "@/lib/service-art";
+import { ORGANIZATION, pageHead, SITE_URL } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 import {
   WORKERS_MOTION_VIEWPORT,
@@ -32,16 +33,17 @@ import {
 } from "@/lib/motion";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "NCEA — разработка Minecraft-проектов" },
-      {
-        name: "description",
-        content:
-          "NCEA создаёт плагины, сборки, сайты, карты, дизайн и ивенты для Minecraft-проектов.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "NCEA — разработка Minecraft-проектов",
+      description:
+        "NCEA создаёт плагины, сборки, сайты, карты, дизайн и ивенты для Minecraft-проектов.",
+      path: "/",
+      jsonLd: [
+        ORGANIZATION,
+        { "@type": "WebSite", name: "NCEA", url: `${SITE_URL}/`, inLanguage: "ru" },
+      ],
+    }),
   component: HomePage,
 });
 

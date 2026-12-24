@@ -1,3 +1,5 @@
+import { getShowcase } from "../marketplace/catalog.ts";
+
 export const PROMOTION_STREAK_DAYS = 3;
 
 export interface StreakPresentation {
@@ -26,10 +28,11 @@ export function getStreakPresentation(value: number): StreakPresentation {
 
 export interface PromotableListing {
   id: string;
+  slug?: string;
   listing_source?: "agency" | "user";
   sort_order?: number | null;
-  effective_streak: number;
-  last_streak_renewed_at: string | null;
+  effective_streak?: number;
+  last_streak_renewed_at?: string | null;
   published_at: string | null;
   created_at: string;
 }
@@ -41,6 +44,10 @@ export function rankMarketplaceListings<T extends PromotableListing>(listings: T
     if (leftIsAgency !== rightIsAgency) return leftIsAgency ? -1 : 1;
 
     if (leftIsAgency && rightIsAgency) {
+      const showcaseDifference =
+        (getShowcase(left.slug)?.position ?? Number.MAX_SAFE_INTEGER) -
+        (getShowcase(right.slug)?.position ?? Number.MAX_SAFE_INTEGER);
+      if (showcaseDifference) return showcaseDifference;
       const orderDifference =
         (left.sort_order ?? Number.MAX_SAFE_INTEGER) -
         (right.sort_order ?? Number.MAX_SAFE_INTEGER);
@@ -50,12 +57,13 @@ export function rankMarketplaceListings<T extends PromotableListing>(listings: T
       return left.id.localeCompare(right.id);
     }
 
-    const leftEligible = left.effective_streak >= PROMOTION_STREAK_DAYS ? 1 : 0;
-    const rightEligible = right.effective_streak >= PROMOTION_STREAK_DAYS ? 1 : 0;
+    const leftStreak = left.effective_streak ?? 0;
+    const rightStreak = right.effective_streak ?? 0;
+    const leftEligible = leftStreak >= PROMOTION_STREAK_DAYS ? 1 : 0;
+    const rightEligible = rightStreak >= PROMOTION_STREAK_DAYS ? 1 : 0;
     if (leftEligible !== rightEligible) return rightEligible - leftEligible;
     if (leftEligible && rightEligible) {
-      if (left.effective_streak !== right.effective_streak)
-        return right.effective_streak - left.effective_streak;
+      if (leftStreak !== rightStreak) return rightStreak - leftStreak;
       const renewalDifference =
         Date.parse(right.last_streak_renewed_at ?? "1970-01-01T00:00:00Z") -
         Date.parse(left.last_streak_renewed_at ?? "1970-01-01T00:00:00Z");

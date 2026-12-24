@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
@@ -13,16 +14,14 @@ import {
 } from "@/lib/motion";
 
 export const Route = createFileRoute("/workers")({
-  head: () => ({
-    meta: [
-      { title: "Сотрудники NCEA" },
-      {
-        name: "description",
-        content: "Команда NCEA: разработка, дизайн, контент и управление проектами.",
-      },
-      { name: "theme-color", content: "#fafafa" },
-    ],
-  }),
+  head: () => {
+    const head = pageHead({
+      title: "Сотрудники NCEA",
+      description: "Команда NCEA: разработка, дизайн, контент и управление проектами.",
+      path: "/workers",
+    });
+    return { ...head, meta: [...head.meta, { name: "theme-color", content: "#fafafa" }] };
+  },
   component: WorkersPage,
 });
 

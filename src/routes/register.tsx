@@ -8,6 +8,7 @@ export const Route = createFileRoute("/register")({
     meta: [
       { title: "Регистрация — NCEA" },
       { name: "description", content: "Создание аккаунта NCEA." },
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: RegisterPage,

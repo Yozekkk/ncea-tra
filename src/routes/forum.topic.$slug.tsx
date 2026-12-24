@@ -3,10 +3,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, Lock, Pin } from "lucide-react";
 import { CommunityShell, ErrorPanel, LoadingPanel } from "@/features/community/CommunityShell";
 import { getForumTopic, getTopicPosts } from "@/features/forum/api";
+import { SITE_URL } from "@/lib/seo";
 import { forumKeys, PostCard, ReplyComposer, TopicActions } from "@/features/forum/components";
 
 export const Route = createFileRoute("/forum/topic/$slug")({
-  head: () => ({ meta: [{ title: "Тема форума — NCEA" }] }),
+  head: ({ params }) => ({
+    meta: [{ title: "Тема форума — NCEA" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/forum/topic/${params.slug}` }],
+  }),
   component: ForumTopicPage,
 });
 

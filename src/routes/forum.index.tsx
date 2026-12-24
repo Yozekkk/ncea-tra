@@ -7,19 +7,17 @@ import {
   ErrorPanel,
   LoadingPanel,
 } from "@/features/community/CommunityShell";
+import { pageHead } from "@/lib/seo";
 import { getForumCategories, getLatestTopics } from "@/features/forum/api";
 import { forumKeys, TopicComposer, TopicList } from "@/features/forum/components";
 
 export const Route = createFileRoute("/forum/")({
-  head: () => ({
-    meta: [
-      { title: "Форум — NCEA" },
-      {
-        name: "description",
-        content: "Обсуждения Minecraft-разработки, дизайна и проектов сообщества NCEA.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Форум — NCEA",
+      description: "Обсуждения Minecraft-разработки, дизайна и проектов сообщества NCEA.",
+      path: "/forum",
+    }),
   component: ForumPage,
 });
 

@@ -13,7 +13,7 @@ import { CommunityHero, CommunityShell, LoadingPanel } from "@/features/communit
 import { StreakCard } from "@/features/streak/components";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "Профиль — NCEA" }] }),
+  head: () => ({ meta: [{ title: "Профиль — NCEA" }, { name: "robots", content: "noindex" }] }),
   component: ProfilePage,
 });
 

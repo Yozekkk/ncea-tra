@@ -8,10 +8,14 @@ import {
   LoadingPanel,
 } from "@/features/community/CommunityShell";
 import { getForumCategory, getLatestTopics } from "@/features/forum/api";
+import { SITE_URL } from "@/lib/seo";
 import { forumKeys, TopicComposer, TopicList } from "@/features/forum/components";
 
 export const Route = createFileRoute("/forum/category/$slug")({
-  head: () => ({ meta: [{ title: "Категория форума — NCEA" }] }),
+  head: ({ params }) => ({
+    meta: [{ title: "Категория форума — NCEA" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/forum/category/${params.slug}` }],
+  }),
   component: ForumCategoryPage,
 });
 

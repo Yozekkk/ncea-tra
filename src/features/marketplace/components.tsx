@@ -17,7 +17,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/features/auth/AuthProvider";
 import type { MarketplaceCategory, MarketplaceListing } from "@/features/community/types";
-import { LoginPrompt, formatCommunityDate } from "@/features/forum/components";
+import { LoginPrompt } from "@/features/forum/components";
 import {
   archiveListing,
   createListing,
@@ -26,6 +26,7 @@ import {
   updateListing,
   uploadListingImages,
 } from "./api";
+import { getShowcase, showcaseImage } from "./catalog";
 import {
   listingSchema,
   MARKETPLACE_IMAGE_MAX_COUNT,
@@ -55,15 +56,34 @@ export function formatListingPrice(
   }).format(amount);
 }
 
+/** Дата без времени в UTC, чтобы разметка сервера и браузера совпадала. */
+export function formatListingDate(value: string) {
+  return new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeZone: "UTC" }).format(
+    new Date(value),
+  );
+}
+
+const CARD_SIZES = "(max-width: 640px) calc(100vw - 30px), (max-width: 920px) 48vw, 280px";
+
 export function ListingArtwork({
   listing,
   className,
+  priority = false,
+  sizes = CARD_SIZES,
 }: {
   listing: MarketplaceListing;
   className?: string;
+  /** Обложка на первом экране: грузится сразу, а не лениво. */
+  priority?: boolean;
+  sizes?: string;
 }) {
   const cover = listing.marketplace_listing_images?.[0];
-  const source = listing.image_url || cover?.signed_url;
+  const uploaded = listing.image_url || cover?.signed_url;
+  // Картинка, загруженная через админку, важнее обложки из каталога.
+  const showcase =
+    !uploaded && listing.listing_source === "agency" ? getShowcase(listing.slug) : undefined;
+  const artwork = showcase ? showcaseImage(showcase.art) : undefined;
+  const source = uploaded || artwork?.src;
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [source]);
   return (
@@ -71,10 +91,13 @@ export function ListingArtwork({
       {source && !failed ? (
         <img
           src={source}
-          alt={cover?.alt_text ?? listing.title}
-          width={640}
-          height={480}
-          loading="lazy"
+          srcSet={artwork?.srcSet}
+          sizes={artwork ? sizes : undefined}
+          alt={showcase?.alt ?? cover?.alt_text ?? listing.title}
+          width={artwork ? 560 : 640}
+          height={artwork ? 560 : 480}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onError={() => setFailed(true)}
         />
@@ -101,11 +124,14 @@ export function StatusBadge({ status }: { status: MarketplaceListing["status"] }
 export function ListingCard({
   listing,
   ownerView = false,
+  priority = false,
 }: {
   listing: MarketplaceListing;
   ownerView?: boolean;
+  priority?: boolean;
 }) {
   const isAgency = listing.listing_source === "agency";
+  const Title = ownerView ? "h2" : "h3";
   return (
     <Link
       to="/marketplace/$slug"
@@ -115,15 +141,15 @@ export function ListingCard({
       {isAgency ? (
         <>
           <span className="listing-agency-geometry" aria-hidden="true" />
+          <ListingArtwork listing={listing} className="listing-agency-media" priority={priority} />
           <div className="listing-card-body">
             <div className="listing-card-kicker">
               <span className="listing-agency-badge">От агентства</span>
               <span>{listing.marketplace_categories?.name}</span>
               {ownerView ? <StatusBadge status={listing.status} /> : null}
             </div>
-            <h2>{listing.title}</h2>
+            <Title>{listing.title}</Title>
             <p>{listing.short_description}</p>
-            <ListingArtwork listing={listing} className="listing-agency-media" />
             <div className="listing-card-footer">
               <strong>
                 {formatListingPrice(
@@ -153,7 +179,7 @@ export function ListingCard({
               )}
               {ownerView ? <StatusBadge status={listing.status} /> : null}
             </div>
-            <h2>{listing.title}</h2>
+            <Title>{listing.title}</Title>
             <p>{listing.short_description}</p>
             <div className="listing-card-footer">
               <strong>
@@ -165,7 +191,7 @@ export function ListingCard({
               </strong>
               <span>
                 {listing.profiles?.username ?? "Участник NCEA"} ·{" "}
-                {formatCommunityDate(listing.created_at)}
+                {formatListingDate(listing.created_at)}
               </span>
               <span className="listing-card-action">Подробнее →</span>
             </div>
@@ -176,26 +202,34 @@ export function ListingCard({
   );
 }
 
+/** Столько карточек помещается в первый ряд на широком экране. */
+const FIRST_ROW = 4;
+
 export function ListingGrid({
   listings,
   ownerView = false,
+  emptyMessage = "Здесь появятся предложения после публикации.",
 }: {
   listings: MarketplaceListing[];
   ownerView?: boolean;
+  emptyMessage?: string;
 }) {
   if (!listings.length)
     return (
       <div className="community-state">
-        <strong>Объявлений пока нет</strong>
-        <span>
-          {ownerView ? "Создайте первый черновик." : "Здесь появятся предложения после публикации."}
-        </span>
+        <strong>Объявлений нет</strong>
+        <span>{ownerView ? "Создайте первый черновик." : emptyMessage}</span>
       </div>
     );
   return (
     <div className="listing-grid">
-      {listings.map((listing) => (
-        <ListingCard key={listing.id} listing={listing} ownerView={ownerView} />
+      {listings.map((listing, index) => (
+        <ListingCard
+          key={listing.id}
+          listing={listing}
+          ownerView={ownerView}
+          priority={index < FIRST_ROW}
+        />
       ))}
     </div>
   );

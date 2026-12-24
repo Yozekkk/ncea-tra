@@ -4912,6 +4912,10 @@ video {
   background: linear-gradient(135deg, #ff1738, #ff4d1f 48%, #ff8a22);
   box-shadow: 0 13px 28px -16px rgba(255, 77, 31, 0.75);
 }
+/* Ссылки внутри .ref-site наследуют цвет, поэтому кнопке-ссылке нужен более точный селектор. */
+.ref-site a.community-button {
+  color: #fff;
+}
 .community-button-secondary {
   padding: 0 18px;
   border: 1px solid #dedee1;
@@ -5421,6 +5425,61 @@ video {
   font-size: 12px;
   line-height: 1.6;
 }
+.marketplace-search {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0 16px;
+  border: 1px solid #e3e5e9;
+  border-radius: 14px;
+  background: #fff;
+  transition: border-color 160ms ease;
+}
+.marketplace-search:focus-within {
+  border-color: #0284c7;
+  outline: 2px solid rgba(2, 132, 199, 0.4);
+  outline-offset: 2px;
+}
+.marketplace-search > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: #656972;
+}
+.marketplace-search input {
+  min-width: 0;
+  min-height: 44px;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: #18181b;
+  background: transparent;
+  font-size: 16px;
+}
+.marketplace-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.marketplace-search button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #656972;
+  cursor: pointer;
+}
+.marketplace-search button svg {
+  width: 18px;
+  height: 18px;
+}
+.marketplace-search span {
+  flex: 0 0 auto;
+  color: #656972;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 .listing-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -5568,7 +5627,7 @@ video {
   width: 12px;
   height: 12px;
 }
-.listing-card h2 {
+.listing-card :is(h2, h3) {
   margin: 10px 0 8px;
   overflow-wrap: anywhere;
   font-size: 19px;
@@ -5659,16 +5718,16 @@ video {
   transform: rotate(36deg);
 }
 .listing-card-agency .listing-card-body {
-  padding: 20px;
+  padding: 16px 12px 12px;
 }
 .listing-card-agency .listing-card-kicker {
   justify-content: flex-start;
   color: rgba(238, 250, 255, 0.76);
   flex-wrap: wrap;
 }
-.listing-card-agency h2 {
+.listing-card-agency :is(h2, h3) {
   max-width: 95%;
-  margin-top: 20px;
+  margin-top: 12px;
   color: #fff;
   font-size: clamp(22px, 2vw, 29px);
 }
@@ -5676,11 +5735,17 @@ video {
   color: rgba(235, 249, 255, 0.8);
 }
 .listing-agency-media {
-  min-height: 112px;
-  margin: 14px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 13px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
   background: rgba(3, 34, 74, 0.16);
+}
+.listing-card-agency {
+  padding: 8px;
+  grid-template-rows: auto 1fr;
+}
+.listing-card:active {
+  transform: scale(0.985);
 }
 .listing-card-agency .listing-card-footer {
   display: flex;
@@ -5783,6 +5848,15 @@ video {
   max-height: 660px;
   border-radius: 22px;
   object-fit: cover;
+}
+.listing-cover img {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1;
+}
+.listing-service {
+  width: 100%;
+  margin-top: 20px;
 }
 .listing-copy {
   position: sticky;

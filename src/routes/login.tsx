@@ -9,7 +9,11 @@ export const Route = createFileRoute("/login")({
     redirect: safeAuthRedirect(search.redirect),
   }),
   head: () => ({
-    meta: [{ title: "Вход — NCEA" }, { name: "description", content: "Вход в аккаунт NCEA." }],
+    meta: [
+      { title: "Вход — NCEA" },
+      { name: "description", content: "Вход в аккаунт NCEA." },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: LoginPage,
 });

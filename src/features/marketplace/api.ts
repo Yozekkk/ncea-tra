@@ -5,6 +5,7 @@ import type {
   MarketplaceListing,
 } from "@/features/community/types";
 import { rankMarketplaceListings } from "@/features/streak/model";
+import { getShowcaseListing, withShowcaseListings } from "./catalog";
 import {
   makeListingSlug,
   MARKETPLACE_IMAGE_MAX_COUNT,
@@ -151,7 +152,9 @@ export async function getPublishedListings(
       marketplace_listing_images: [],
     }),
   );
-  return attachImages(rankMarketplaceListings(listings));
+  return rankMarketplaceListings(
+    withShowcaseListings(await attachImages(listings), categoryId, source),
+  );
 }
 
 export async function getMyListings(userId: string) {
@@ -174,7 +177,7 @@ export async function getListing(slug: string) {
     .is("deleted_at", null)
     .maybeSingle();
   if (error) fail(error, "Объявление не найдено");
-  if (!data) return null;
+  if (!data) return getShowcaseListing(slug);
   return (await signImages([data as unknown as MarketplaceListing]))[0];
 }
 

@@ -5,6 +5,7 @@ import { ServiceGroupCard } from "@/components/site/ServiceGroupCard";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SERVICE_ART } from "@/lib/service-art";
+import { breadcrumbs, pageHead } from "@/lib/seo";
 import { GROUPS, SERVICES } from "@/lib/services";
 import {
   WORKERS_MOTION_VIEWPORT,
@@ -46,13 +47,19 @@ const GROUP_PRESENTATIONS = [
   },
 ] as const;
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Услуги NCEA — разработка и контент" },
-      { name: "description", content: "Все услуги NCEA для Minecraft-проектов." },
-      { name: "theme-color", content: "#ffffff" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Услуги NCEA — разработка и контент",
+      description:
+        "Все услуги NCEA для Minecraft-проектов: плагины, сборки, настройка серверов, сайты, карты, дизайн, ресурспаки и ивенты.",
+      path: "/services",
+      jsonLd: [
+        breadcrumbs([
+          ["Главная", "/"],
+          ["Услуги", "/services"],
+        ]),
+      ],
+    }),
   component: ServicesPage,
 });
 function ServicesPage() {

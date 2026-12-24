@@ -18,9 +18,9 @@ import { CurrencyProvider } from "@/lib/currency";
 import { AuthProvider } from "@/features/auth/AuthProvider";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SITE_URL } from "../lib/seo";
 import { CHROME_MOTION_DURATION, CHROME_MOTION_EASE } from "../lib/motion";
 
-const SITE_URL = "https://www.ncea-studio.com";
 const Toaster = lazy(() =>
   import("@/components/ui/sonner").then((module) => ({ default: module.Toaster })),
 );
@@ -157,7 +157,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Плагины, серверные сборки, сайты, карты, дизайн, ресурспаки и комплексные решения для Minecraft-сообществ.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "NCEA" },
+      { property: "og:locale", content: "ru_RU" },
       { property: "og:image", content: `${SITE_URL}/images/brand/ncea-logo-mark.webp` },
       { property: "og:image:alt", content: "Официальный логотип NCEA" },
       { name: "twitter:card", content: "summary" },
@@ -171,7 +172,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "canonical", href: SITE_URL },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },

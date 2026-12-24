@@ -11,7 +11,9 @@ import { getMarketplaceCategories } from "@/features/marketplace/api";
 import { ListingForm, marketplaceKeys } from "@/features/marketplace/components";
 
 export const Route = createFileRoute("/marketplace/new")({
-  head: () => ({ meta: [{ title: "Создать объявление — NCEA" }] }),
+  head: () => ({
+    meta: [{ title: "Создать объявление — NCEA" }, { name: "robots", content: "noindex" }],
+  }),
   component: NewListingPage,
 });
 function NewListingPage() {

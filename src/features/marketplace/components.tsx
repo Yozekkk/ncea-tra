@@ -28,6 +28,7 @@ import {
 } from "./api";
 import { getShowcase, showcaseImage } from "./catalog";
 import { categoryPalette, paletteFromImage, type CardPalette } from "./palette";
+import { getListingPrice } from "./pricing";
 import {
   listingSchema,
   MARKETPLACE_IMAGE_MAX_COUNT,
@@ -43,19 +44,6 @@ export const marketplaceKeys = {
   mine: (userId: string) => ["marketplace", "mine", userId] as const,
   listing: (slug: string) => ["marketplace", "listing", slug] as const,
 };
-
-export function formatListingPrice(
-  amount: number | null,
-  currency: string,
-  fallback?: string | null,
-) {
-  if (amount === null) return fallback || "Цена скоро будет добавлена";
-  return new Intl.NumberFormat("ru-RU", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
 
 /** Дата без времени в UTC, чтобы разметка сервера и браузера совпадала. */
 export function formatListingDate(value: string) {
@@ -207,9 +195,7 @@ export function ListingCard({
             : `${listing.profiles?.username ?? "Участник NCEA"}, ${formatListingDate(listing.created_at)}`}
         </span>
         <div className="listing-card-footer">
-          <strong>
-            {formatListingPrice(listing.price_amount, listing.currency_code, listing.price_text)}
-          </strong>
+          <strong>{getListingPrice(listing).label}</strong>
           <span className="listing-card-action">Подробнее</span>
         </div>
       </div>

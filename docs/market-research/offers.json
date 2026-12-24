@@ -1,0 +1,1005 @@
+{
+  "collectedAt": "2026-12-24",
+  "currency": "RUB",
+  "rates": {
+    "date": "2026-12-25",
+    "source": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=25/12/2026",
+    "USD": 82.0458,
+    "EUR": 87.6085
+  },
+  "groups": {
+    "plugin": {
+      "title": "Разработка плагина",
+      "cards": ["plugin-development-1a2b3c03"],
+      "base": "mean"
+    },
+    "mod": {
+      "title": "Разработка мода",
+      "cards": ["mod-development"],
+      "base": "mean"
+    },
+    "spawn": {
+      "title": "Спавн или локация",
+      "cards": ["custom-spawn-build-1a2b3c06"],
+      "base": "mean"
+    },
+    "server": {
+      "title": "Сервер под ключ",
+      "cards": ["turnkey-server-bundle", "minecraft-server-creation-1a2b3c01"],
+      "base": "mean"
+    },
+    "site": {
+      "title": "Сайт",
+      "cards": ["turnkey-website"],
+      "base": "mean"
+    },
+    "bot": {
+      "title": "Бот",
+      "cards": ["custom-bot"],
+      "base": "mean"
+    },
+    "design": {
+      "title": "Графический дизайн",
+      "cards": ["turnkey-design", "community-design-1a2b3c04"],
+      "base": "mean"
+    },
+    "install": {
+      "title": "Установка и точечная настройка сервера",
+      "cards": ["server-installation"],
+      "base": "mean"
+    },
+    "events": {
+      "title": "Плагины на события и аирдропы",
+      "cards": ["bestairchest", "bestgift"],
+      "base": "same"
+    },
+    "potions": {
+      "title": "Плагины на объединение зелий и предметов",
+      "cards": ["bestalchemist", "beststacker"],
+      "base": "same"
+    },
+    "jobs": {
+      "title": "Плагины на работы и добычу",
+      "cards": ["ncea-cutter"],
+      "base": "same"
+    },
+    "casino": {
+      "title": "Плагины на казино",
+      "cards": ["ncea-casino"],
+      "base": "same"
+    },
+    "pvp": {
+      "title": "Плагины на дуэли и PvP",
+      "cards": ["ncea-stpvp"],
+      "base": "same"
+    },
+    "proxy": {
+      "title": "Прокси-серверы",
+      "cards": ["proxy-default", "proxy-auth", "proxy-auth-2fa"],
+      "base": "same"
+    },
+    "funtime": {
+      "title": "Сборка в стиле FunTime",
+      "cards": ["funtime-plugin-bundle-2b3c4d01"],
+      "base": "mean"
+    },
+    "anarchy": {
+      "title": "Сборки анархии",
+      "cards": [
+        "premium-anarchy-v2",
+        "v4-ultimate-anarchy",
+        "anarchy-tntland-1-12-2",
+        "anarchy-tntland-1-16-5",
+        "blazeanarchy"
+      ],
+      "base": "same"
+    },
+    "survival": {
+      "title": "Сборки выживания и OneBlock",
+      "cards": ["vanilla-plus", "vanilla-plus-v2", "oneblock"],
+      "base": "same"
+    }
+  },
+  "offers": [
+    {
+      "group": "plugin",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Разработка плагина, от",
+      "amount": 1000,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/"
+    },
+    {
+      "group": "plugin",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Небольшой плагин или доработка, от",
+      "amount": 500,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/services/plugins"
+    },
+    {
+      "group": "plugin",
+      "segment": "ru",
+      "studio": "MK STUDIO",
+      "item": "Плагин по ТЗ, от",
+      "amount": 990,
+      "currency": "RUB",
+      "url": "https://mkstudio.tb.ru/"
+    },
+    {
+      "group": "plugin",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Плагин на заказ, от",
+      "amount": 200,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=plugin"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "PenguinStudios",
+      "item": "Небольшой аддон или мост, от",
+      "amount": 60,
+      "currency": "EUR",
+      "url": "https://penguinstudios.eu/pricing/minecraft-plugins"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "Ignited Studios",
+      "item": "Плагин с нуля, от",
+      "amount": 150,
+      "currency": "USD",
+      "url": "https://ignitedstudios.dev/custom-plugins"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "DevRoom",
+      "item": "Плагин, от",
+      "amount": 30,
+      "currency": "USD",
+      "url": "https://www.devroomteam.com/"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "Rex Micky Studio",
+      "item": "Небольшой плагин, от",
+      "amount": 25,
+      "currency": "USD",
+      "url": "https://studio.rexmicky.dev/minecraft-plugin-price"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "Legion",
+      "item": "Basic Plugin",
+      "amount": 50,
+      "currency": "USD",
+      "url": "https://legionnetwork.org/services/"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "aerune1 Development",
+      "item": "Плагин, от",
+      "amount": 25,
+      "currency": "USD",
+      "url": "https://aerune1.dev/"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "lyki.dev",
+      "item": "Одна команда или функция, от",
+      "amount": 50,
+      "currency": "USD",
+      "url": "https://lyki.dev/minecraft-plugin-development"
+    },
+    {
+      "group": "plugin",
+      "segment": "int",
+      "studio": "Vortex Studio",
+      "item": "Плагин, от",
+      "amount": 10,
+      "currency": "USD",
+      "url": "https://andrejko1231231.github.io/"
+    },
+    {
+      "group": "mod",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Небольшая механика, от",
+      "amount": 500,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/services/mods"
+    },
+    {
+      "group": "mod",
+      "segment": "ru",
+      "studio": "MK STUDIO",
+      "item": "Мод по ТЗ, от",
+      "amount": 990,
+      "currency": "RUB",
+      "url": "https://mkstudio.tb.ru/"
+    },
+    {
+      "group": "mod",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Мод на заказ, от",
+      "amount": 500,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=mod"
+    },
+    {
+      "group": "mod",
+      "segment": "int",
+      "studio": "Rex Micky Studio",
+      "item": "Мод или датапак, от",
+      "amount": 79,
+      "currency": "USD",
+      "url": "https://studio.rexmicky.dev/minecraft-plugin-price"
+    },
+    {
+      "group": "mod",
+      "segment": "int",
+      "studio": "lyki.dev",
+      "item": "Мод с одной задачей, от",
+      "amount": 50,
+      "currency": "USD",
+      "url": "https://lyki.dev/minecraft-mod-development"
+    },
+    {
+      "group": "mod",
+      "segment": "int",
+      "studio": "TWG Studio",
+      "item": "Простые предметы и блоки, от",
+      "amount": 20,
+      "currency": "USD",
+      "url": "https://twg-studio.netlify.app/minecraft-mods"
+    },
+    {
+      "group": "spawn",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Постройка спавна, от",
+      "amount": 1200,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/"
+    },
+    {
+      "group": "spawn",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Небольшая постройка, от",
+      "amount": 500,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/services/maps"
+    },
+    {
+      "group": "spawn",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Постройка на заказ, от",
+      "amount": 500,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=building"
+    },
+    {
+      "group": "spawn",
+      "segment": "int",
+      "studio": "Chunkwright",
+      "item": "Спавн до 100×100, от",
+      "amount": 120,
+      "currency": "USD",
+      "url": "https://chunkwright.com/services"
+    },
+    {
+      "group": "spawn",
+      "segment": "int",
+      "studio": "Ignited Studios",
+      "item": "Постройки и карты, от",
+      "amount": 120,
+      "currency": "USD",
+      "url": "https://ignitedstudios.dev/custom-plugins"
+    },
+    {
+      "group": "spawn",
+      "segment": "int",
+      "studio": "DevRoom",
+      "item": "Карты, от",
+      "amount": 50,
+      "currency": "USD",
+      "url": "https://www.devroomteam.com/"
+    },
+    {
+      "group": "spawn",
+      "segment": "int",
+      "studio": "C2lyn Studios",
+      "item": "Постройка, от",
+      "amount": 25,
+      "currency": "USD",
+      "url": "https://c2lyn.com/commission.html"
+    },
+    {
+      "group": "spawn",
+      "segment": "int",
+      "studio": "PenguinStudios",
+      "item": "Полная карта или спавн, от",
+      "amount": 400,
+      "currency": "EUR",
+      "url": "https://penguinstudios.eu/pricing/builds-and-3d"
+    },
+    {
+      "group": "server",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Создание сервера, от",
+      "amount": 1500,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/"
+    },
+    {
+      "group": "server",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Базовая сборка под ключ, от",
+      "amount": 3500,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/services/server-build"
+    },
+    {
+      "group": "server",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Сборка под ключ, от",
+      "amount": 800,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=server"
+    },
+    {
+      "group": "server",
+      "segment": "int",
+      "studio": "PenguinStudios",
+      "item": "Сервер на готовых плагинах, от",
+      "amount": 450,
+      "currency": "EUR",
+      "url": "https://penguinstudios.eu/pricing/minecraft-servers"
+    },
+    {
+      "group": "server",
+      "segment": "int",
+      "studio": "Ignited Studios",
+      "item": "Full server setup, от",
+      "amount": 800,
+      "currency": "USD",
+      "url": "https://ignitedstudios.dev/custom-plugins"
+    },
+    {
+      "group": "server",
+      "segment": "int",
+      "studio": "aerune1 Development",
+      "item": "Полная настройка сервера, от",
+      "amount": 50,
+      "currency": "USD",
+      "url": "https://aerune1.dev/"
+    },
+    {
+      "group": "server",
+      "segment": "int",
+      "studio": "Vortex Studio",
+      "item": "Full Server Setup, от",
+      "amount": 20,
+      "currency": "USD",
+      "url": "https://andrejko1231231.github.io/"
+    },
+    {
+      "group": "server",
+      "segment": "int",
+      "studio": "Sofdev Studio",
+      "item": "Complete server build, от",
+      "amount": 750,
+      "currency": "USD",
+      "url": "https://sofdev-block-studio.lovable.app/"
+    },
+    {
+      "group": "site",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Лендинг, от",
+      "amount": 3000,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/services/websites"
+    },
+    {
+      "group": "site",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Разработка сайта, от",
+      "amount": 2000,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=website"
+    },
+    {
+      "group": "site",
+      "segment": "int",
+      "studio": "PenguinStudios",
+      "item": "Лендинг с дизайном, от",
+      "amount": 300,
+      "currency": "EUR",
+      "url": "https://penguinstudios.eu/pricing/websites"
+    },
+    {
+      "group": "site",
+      "segment": "int",
+      "studio": "Legion",
+      "item": "Web design, от",
+      "amount": 175,
+      "currency": "USD",
+      "url": "https://legionnetwork.org/services/"
+    },
+    {
+      "group": "site",
+      "segment": "int",
+      "studio": "aerune1 Development",
+      "item": "Сайт, от",
+      "amount": 20,
+      "currency": "USD",
+      "url": "https://aerune1.dev/"
+    },
+    {
+      "group": "site",
+      "segment": "int",
+      "studio": "CityMoon",
+      "item": "Лендинг",
+      "amount": 15,
+      "currency": "USD",
+      "url": "https://www.citymoon.org/en/pricing"
+    },
+    {
+      "group": "bot",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Бот Telegram или Discord, от",
+      "amount": 1000,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/"
+    },
+    {
+      "group": "bot",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Написание бота, от",
+      "amount": 300,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=bot"
+    },
+    {
+      "group": "bot",
+      "segment": "int",
+      "studio": "PenguinStudios",
+      "item": "Небольшой Discord-бот, от",
+      "amount": 99,
+      "currency": "EUR",
+      "url": "https://penguinstudios.eu/pricing/small-jobs"
+    },
+    {
+      "group": "bot",
+      "segment": "int",
+      "studio": "Legion",
+      "item": "Custom Bot",
+      "amount": 150,
+      "currency": "USD",
+      "url": "https://legionnetwork.org/services/"
+    },
+    {
+      "group": "bot",
+      "segment": "int",
+      "studio": "aerune1 Development",
+      "item": "Discord-бот, от",
+      "amount": 10,
+      "currency": "USD",
+      "url": "https://aerune1.dev/"
+    },
+    {
+      "group": "bot",
+      "segment": "int",
+      "studio": "CityMoon",
+      "item": "Discord-бот",
+      "amount": 5.99,
+      "currency": "USD",
+      "url": "https://www.citymoon.org/en/pricing"
+    },
+    {
+      "group": "bot",
+      "segment": "int",
+      "studio": "lyki.dev",
+      "item": "Бот с несколькими командами, от",
+      "amount": 50,
+      "currency": "USD",
+      "url": "https://lyki.dev/discord-bot-development"
+    },
+    {
+      "group": "design",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Оформление группы ВК, от",
+      "amount": 800,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/"
+    },
+    {
+      "group": "design",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Оформление соцсетей, от",
+      "amount": 600,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/"
+    },
+    {
+      "group": "design",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Дизайн под ключ, от",
+      "amount": 300,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=design"
+    },
+    {
+      "group": "design",
+      "segment": "int",
+      "studio": "Ignited Studios",
+      "item": "Graphics & branding, от",
+      "amount": 40,
+      "currency": "USD",
+      "url": "https://ignitedstudios.dev/custom-plugins"
+    },
+    {
+      "group": "design",
+      "segment": "int",
+      "studio": "DevRoom",
+      "item": "Логотипы и баннеры, от",
+      "amount": 30,
+      "currency": "USD",
+      "url": "https://www.devroomteam.com/"
+    },
+    {
+      "group": "design",
+      "segment": "int",
+      "studio": "Legion",
+      "item": "Starter Asset",
+      "amount": 20,
+      "currency": "USD",
+      "url": "https://legionnetwork.org/services/"
+    },
+    {
+      "group": "install",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "Установка сайта или сервера на VDS/VPS",
+      "amount": 200,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=server_download"
+    },
+    {
+      "group": "install",
+      "segment": "ru",
+      "studio": "FelleusDev",
+      "item": "Точечная настройка сервера, от",
+      "amount": 300,
+      "currency": "RUB",
+      "url": "https://felleusdev.com/services/server-setup"
+    },
+    {
+      "group": "install",
+      "segment": "int",
+      "studio": "PenguinStudios",
+      "item": "Базовая настройка сервера, от",
+      "amount": 49,
+      "currency": "EUR",
+      "url": "https://penguinstudios.eu/pricing/small-jobs"
+    },
+    {
+      "group": "install",
+      "segment": "int",
+      "studio": "Legion",
+      "item": "Market Install",
+      "amount": 40,
+      "currency": "USD",
+      "url": "https://legionnetwork.org/services/"
+    },
+    {
+      "group": "install",
+      "segment": "int",
+      "studio": "DevRoom",
+      "item": "Настройка сервера и плагинов, от",
+      "amount": 30,
+      "currency": "USD",
+      "url": "https://www.devroomteam.com/"
+    },
+    {
+      "group": "install",
+      "segment": "int",
+      "studio": "Vortex Studio",
+      "item": "Configuration, от",
+      "amount": 5,
+      "currency": "USD",
+      "url": "https://andrejko1231231.github.io/"
+    },
+    {
+      "group": "events",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "BestAirChest",
+      "amount": 590,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=bestairchest",
+      "same": "bestairchest"
+    },
+    {
+      "group": "events",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "BestGift",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=bestgift",
+      "same": "bestgift"
+    },
+    {
+      "group": "events",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameTalisman, ивент на талисман",
+      "amount": 790,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "events",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameScrooge, ивент",
+      "amount": 590,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "events",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameEvents, состязания",
+      "amount": 590,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "potions",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "BestAlchemist",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=bestalchemist",
+      "same": "bestalchemist"
+    },
+    {
+      "group": "potions",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "BestStacker",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=beststacker",
+      "same": "beststacker"
+    },
+    {
+      "group": "potions",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameAnvil, скрещивание предметов",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "jobs",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "N1ceCutter",
+      "amount": 189,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "ncea-cutter"
+    },
+    {
+      "group": "jobs",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameMines, автошахта",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "jobs",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameJobs, все работы",
+      "amount": 590,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "casino",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "N1ceCasino",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "ncea-casino"
+    },
+    {
+      "group": "casino",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameFTCasino",
+      "amount": 990,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "casino",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameCasino",
+      "amount": 590,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "casino",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameRoulette",
+      "amount": 790,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "casino",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameJackPot",
+      "amount": 790,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "pvp",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "N1ceSTPvP",
+      "amount": 219,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "ncea-stpvp"
+    },
+    {
+      "group": "pvp",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FramePvP",
+      "amount": 390,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "pvp",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameDeathArena",
+      "amount": 490,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "pvp",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "FrameColiseum",
+      "amount": 590,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "proxy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "N1ceProxy Default",
+      "amount": 790,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "proxy-default"
+    },
+    {
+      "group": "proxy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "N1ceProxy Auth",
+      "amount": 990,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "proxy-auth"
+    },
+    {
+      "group": "proxy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "N1ceProxy Ultimate, 2FA",
+      "amount": 1190,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "proxy-auth-2fa"
+    },
+    {
+      "group": "proxy",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "NullCordX, настройки и ядро",
+      "amount": 1590,
+      "currency": "RUB",
+      "url": "https://framedev.ru/shop/plugins"
+    },
+    {
+      "group": "proxy",
+      "segment": "ru",
+      "studio": "AinsStudio",
+      "item": "Velocity V.2.5",
+      "amount": 119,
+      "currency": "RUB",
+      "url": "https://ainsstudio.ru/catalog"
+    },
+    {
+      "group": "funtime",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Копия FunTime Зима 2025",
+      "amount": 990,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop"
+    },
+    {
+      "group": "funtime",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "FunTimeParody",
+      "amount": 2990,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=funtimeparody"
+    },
+    {
+      "group": "funtime",
+      "segment": "ru",
+      "studio": "FrameDev",
+      "item": "Готовая сборка, от (в каталоге есть FunTime)",
+      "amount": 3000,
+      "currency": "RUB",
+      "url": "https://framedev.ru/"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Анархия 1.16.5 Premium v2",
+      "amount": 1290,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "premium-anarchy-v2"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "V4 Ultimate 1.21.4",
+      "amount": 2790,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "v4-ultimate-anarchy"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Копия TNTLAND 1.12.2",
+      "amount": 290,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "anarchy-tntland-1-12-2"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Копия TNTLAND 1.16.5",
+      "amount": 890,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "anarchy-tntland-1-16-5"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "BlazeAnarchy 1.19.4",
+      "amount": 1190,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "blazeanarchy"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "AinsStudio",
+      "item": "Anarchy V.3.0",
+      "amount": 2699,
+      "currency": "RUB",
+      "url": "https://ainsstudio.ru/catalog"
+    },
+    {
+      "group": "anarchy",
+      "segment": "ru",
+      "studio": "BestraXStudio",
+      "item": "FunTimeParody",
+      "amount": 2990,
+      "currency": "RUB",
+      "url": "https://bestrax.ru/product?id=funtimeparody"
+    },
+    {
+      "group": "survival",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Vanilla+ 1.21.4",
+      "amount": 2490,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "vanilla-plus"
+    },
+    {
+      "group": "survival",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "Vanilla+ V2 1.21.11",
+      "amount": 2990,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "vanilla-plus-v2"
+    },
+    {
+      "group": "survival",
+      "segment": "ru",
+      "studio": "N1ceStudio",
+      "item": "OneBlock 1.20.1",
+      "amount": 1990,
+      "currency": "RUB",
+      "url": "https://n1cestudio.ru/shop",
+      "same": "oneblock"
+    },
+    {
+      "group": "survival",
+      "segment": "ru",
+      "studio": "AinsStudio",
+      "item": "Vanilla v.2.0",
+      "amount": 649,
+      "currency": "RUB",
+      "url": "https://ainsstudio.ru/catalog"
+    }
+  ]
+}

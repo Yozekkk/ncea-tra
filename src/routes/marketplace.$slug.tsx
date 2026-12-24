@@ -7,13 +7,13 @@ import { getListing } from "@/features/marketplace/api";
 import { getShowcase, showcaseImage } from "@/features/marketplace/catalog";
 import {
   formatListingDate,
-  formatListingPrice,
   ListingArtwork,
   ListingOwnerActions,
   useListingPalette,
   marketplaceKeys,
   StatusBadge,
 } from "@/features/marketplace/components";
+import { getListingPrice } from "@/features/marketplace/pricing";
 import type { MarketplaceListing } from "@/features/community/types";
 import { breadcrumbs, pageHead, serviceSchema } from "@/lib/seo";
 
@@ -65,10 +65,7 @@ export const Route = createFileRoute("/marketplace/$slug")({
                 description: listing.short_description,
                 path,
                 image,
-                offer:
-                  listing.price_amount === null
-                    ? undefined
-                    : { price: listing.price_amount, currency: listing.currency_code },
+                offer: getListingPrice(listing),
               }),
             ]
           : []),
@@ -162,9 +159,7 @@ function ListingDetail({ item }: { item: MarketplaceListing }) {
             </div>
             <h1>{item.title}</h1>
             <p className="listing-lead">{item.short_description}</p>
-            <strong className="listing-price">
-              {formatListingPrice(item.price_amount, item.currency_code, item.price_text)}
-            </strong>
+            <strong className="listing-price">{getListingPrice(item).label}</strong>
             {showcase ? (
               <Link to={showcase.service} className="listing-service">
                 {showcase.service === "/services" ? "Все услуги NCEA" : "Об услуге и как заказать"}

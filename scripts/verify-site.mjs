@@ -248,8 +248,13 @@ for (const invariant of [
 for (const label of ["Все", "От агентства", "От пользователей"]) {
   if (!marketplaceRoute.includes(label)) fail(`Marketplace не содержит фильтр: ${label}`);
 }
-for (const copy of ["Цена скоро будет добавлена", "Скоро будет добавлена картинка"]) {
-  if (!marketplaceCards.includes(copy)) fail(`Marketplace не содержит текст: ${copy}`);
+const marketplacePricing = read("src/features/marketplace/pricing.ts");
+for (const [source, copy] of [
+  [marketplacePricing, "Цена скоро будет добавлена"],
+  [marketplacePricing, "Цена по согласованию"],
+  [marketplaceCards, "Скоро будет добавлена картинка"],
+]) {
+  if (!source.includes(copy)) fail(`Marketplace не содержит текст: ${copy}`);
 }
 if (!homeSource.includes("https://my.awas.ovh/")) fail("Ссылка официального партнёра отсутствует");
 if (!homeSource.includes("Надёжный хостинг для ваших игровых проектов"))

@@ -81,7 +81,7 @@ export function serviceSchema(service: {
   description: string;
   path: string;
   image?: string;
-  offer?: { price: number; currency: string };
+  offer?: { amount: number | null; currency: string; from: boolean };
 }): JsonLd {
   return {
     "@type": "Service",
@@ -95,13 +95,22 @@ export function serviceSchema(service: {
       name: "NCEA",
       url: `${SITE_URL}/`,
     },
-    ...(service.offer
+    ...(service.offer && service.offer.amount !== null
       ? {
-          offers: {
-            "@type": "Offer",
-            price: service.offer.price,
-            priceCurrency: service.offer.currency,
-          },
+          offers: service.offer.from
+            ? {
+                "@type": "Offer",
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: service.offer.amount,
+                  priceCurrency: service.offer.currency,
+                },
+              }
+            : {
+                "@type": "Offer",
+                price: service.offer.amount,
+                priceCurrency: service.offer.currency,
+              },
         }
       : {}),
   };

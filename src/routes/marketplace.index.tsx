@@ -111,103 +111,96 @@ function MarketplacePage() {
   const visible = filterListings(listings.data ?? [], query);
   return (
     <CommunityShell>
-      <section className="community-section">
+      <section className="community-section marketplace">
         <CommunityHero
-          eyebrow="ПРЕДЛОЖЕНИЯ СООБЩЕСТВА"
           title="Маркетплейс NCEA"
           description="Каталог услуг и объявлений. Оплата и сделки проходят напрямую между участниками."
           actions={
-            <div className="community-actions">
+            <>
               <Link to="/marketplace/my" className="community-button-secondary">
-                <Store />
+                <Store aria-hidden="true" />
                 Мои объявления
               </Link>
               <MarketplaceCreatePrompt />
-            </div>
+            </>
           }
         />
-        <StreakCard compact />
-        <nav className="marketplace-source-filters" aria-label="Источник предложений">
-          {(
-            [
-              ["all", "Все"],
-              ["agency", "От агентства"],
-              ["user", "От пользователей"],
-            ] as const
-          ).map(([value, label]) => (
-            <Link
-              key={value}
-              to="/marketplace"
-              search={{
-                category: categorySlug,
-                source: value === "all" ? undefined : value,
-              }}
-              className={source === value ? "is-active" : ""}
-              aria-current={source === value ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        {categories.isLoading ? (
-          <LoadingPanel />
-        ) : categories.error ? (
-          <ErrorPanel message={categories.error.message} />
-        ) : (
-          <div className="marketplace-filters">
-            <span>Категории:</span>
-            <Link
-              to="/marketplace"
-              search={{ category: undefined, source: sourceParam }}
-              className={!categoryId ? "is-active" : ""}
-            >
-              Все
-            </Link>
-            {categories.data?.map((category) => (
+        <div className="marketplace-toolbar">
+          <div className="marketplace-search" role="search">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Плагин, сборка или 1.16.5"
+              aria-label="Поиск по каталогу"
+              autoComplete="off"
+            />
+            <span role="status">{listings.data ? `Найдено: ${visible.length}` : ""}</span>
+            {query ? (
+              <button type="button" onClick={() => setQuery("")} aria-label="Очистить поиск">
+                <X aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
+          <nav className="marketplace-source-filters" aria-label="Источник предложений">
+            {(
+              [
+                ["all", "Все"],
+                ["agency", "От агентства"],
+                ["user", "От пользователей"],
+              ] as const
+            ).map(([value, label]) => (
               <Link
+                key={value}
                 to="/marketplace"
-                search={{ category: category.slug, source: sourceParam }}
-                className={categoryId === category.id ? "is-active" : ""}
-                key={category.id}
+                search={{
+                  category: categorySlug,
+                  source: value === "all" ? undefined : value,
+                }}
+                resetScroll={false}
+                className={source === value ? "is-active" : ""}
+                aria-current={source === value ? "page" : undefined}
               >
-                {category.name}
+                {label}
               </Link>
             ))}
-          </div>
-        )}
-        <div className="community-subheading">
-          <div>
-            <span>ВИТРИНА СООБЩЕСТВА</span>
-            <h2>
-              {source === "agency"
-                ? "Официальные предложения"
-                : source === "user"
-                  ? "От пользователей"
-                  : "Все предложения"}
-            </h2>
-          </div>
-          <p>
-            Сначала решения NCEA, затем товары активных авторов с серией от 3 дней и остальные
-            предложения сообщества.
-          </p>
-        </div>
-        <div className="marketplace-search" role="search">
-          <Search aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Например, плагин или 1.16.5"
-            aria-label="Поиск по каталогу"
-            autoComplete="off"
-          />
-          {query ? (
-            <button type="button" onClick={() => setQuery("")} aria-label="Очистить поиск">
-              <X aria-hidden="true" />
-            </button>
+          </nav>
+          {categories.data ? (
+            <nav className="marketplace-filters" aria-label="Категории">
+              <Link
+                to="/marketplace"
+                search={{ category: undefined, source: sourceParam }}
+                resetScroll={false}
+                className={!categoryId ? "is-active" : ""}
+                aria-current={!categoryId ? "page" : undefined}
+              >
+                Все категории
+              </Link>
+              {categories.data.map((category) => (
+                <Link
+                  to="/marketplace"
+                  search={{ category: category.slug, source: sourceParam }}
+                  resetScroll={false}
+                  className={categoryId === category.id ? "is-active" : ""}
+                  aria-current={categoryId === category.id ? "page" : undefined}
+                  key={category.id}
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </nav>
           ) : null}
-          <span role="status">{listings.data ? `Найдено: ${visible.length}` : ""}</span>
         </div>
+        {categories.error ? <ErrorPanel message={categories.error.message} /> : null}
+        <StreakCard compact />
+        <h2 className="sr-only">
+          {source === "agency"
+            ? "Официальные предложения"
+            : source === "user"
+              ? "От пользователей"
+              : "Все предложения"}
+        </h2>
         {listings.isLoading ? (
           <LoadingPanel />
         ) : listings.error ? (
@@ -222,6 +215,10 @@ function MarketplacePage() {
             }
           />
         )}
+        <p className="marketplace-note">
+          Сначала решения NCEA, затем товары активных авторов с серией от 3 дней и остальные
+          предложения сообщества.
+        </p>
       </section>
     </CommunityShell>
   );

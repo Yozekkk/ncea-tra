@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { motion } from "motion/react";
 import {
   BriefcaseBusiness,
   Home,
@@ -11,7 +10,6 @@ import {
   UsersRound,
 } from "lucide-react";
 import { LOGO_MARK } from "@/components/site/ui";
-import { CHROME_MOTION_DURATION, CHROME_MOTION_EASE, CHROME_MOTION_SPRING } from "@/lib/motion";
 import { AccountMenu } from "@/features/auth/AccountMenu";
 import { PublicAnnouncement } from "../PublicAnnouncement";
 
@@ -40,21 +38,13 @@ export function Navbar() {
   const isActive = (href: (typeof links)[number]["href"]) => {
     if (href === "/") return currentLocation === "/";
     if (href.startsWith("/#")) return currentLocation === href;
-    return pathname === href;
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
     <>
       <PublicAnnouncement />
-      <motion.header
-        className="ref-header"
-        initial={{
-          opacity: 0,
-          transform: "translate3d(0, -16px, 0)",
-        }}
-        animate={{ opacity: 1, transform: "translate3d(0, 0, 0)" }}
-        transition={{ duration: CHROME_MOTION_DURATION.reveal, ease: CHROME_MOTION_EASE }}
-      >
+      <header className="ref-header">
         <div className="ref-navbar">
           <Link
             to="/"
@@ -62,10 +52,10 @@ export function Navbar() {
             aria-label="NCEA — на главную"
             activeOptions={{ exact: true, includeHash: true }}
           >
-            <img src={LOGO_MARK} alt="" width={42} height={42} />
+            <img src={LOGO_MARK} alt="" width={36} height={36} />
           </Link>
           <nav className="ref-desktop-nav" aria-label="Основная навигация">
-            {links.map(({ label, href, icon: Icon }) => {
+            {links.map(({ label, href }) => {
               const active = isActive(href);
               return (
                 <a
@@ -74,15 +64,7 @@ export function Navbar() {
                   className={active ? "is-active" : ""}
                   aria-current={active ? "page" : undefined}
                 >
-                  <Icon aria-hidden="true" />
                   {label}
-                  {active && (
-                    <motion.span
-                      className="ref-nav-indicator"
-                      layoutId="ref-nav-indicator"
-                      transition={CHROME_MOTION_SPRING}
-                    />
-                  )}
                 </a>
               );
             })}
@@ -91,7 +73,7 @@ export function Navbar() {
             <AccountMenu />
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <nav className="ref-mobile-tabbar" aria-label="Мобильная навигация">
         <Link
@@ -100,7 +82,7 @@ export function Navbar() {
           aria-label="NCEA — на главную"
           activeOptions={{ exact: true, includeHash: true }}
         >
-          <img src={LOGO_MARK} alt="" width={40} height={40} />
+          <img src={LOGO_MARK} alt="" width={32} height={32} />
         </Link>
         <div className="ref-mobile-tabbar-links">
           {links

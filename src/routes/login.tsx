@@ -25,8 +25,7 @@ function LoginPage() {
     <CommunityShell>
       <section className="auth-page">
         <div className="auth-card">
-          <p className="ref-eyebrow">АККАУНТ NCEA</p>
-          <h1>С возвращением</h1>
+          <h1>Вход в аккаунт</h1>
           <p>Войдите, чтобы писать на форуме и управлять объявлениями.</p>
           {!auth.ready ? (
             <LoadingPanel />

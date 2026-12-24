@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Flame } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { getStreakPresentation, PROMOTION_STREAK_DAYS } from "./model";
@@ -22,9 +21,6 @@ export function StreakCard({ compact = false }: { compact?: boolean }) {
   if (!auth.streak) {
     return (
       <aside className={`streak-card${compact ? " streak-card-compact" : ""}`}>
-        <div className="streak-icon" aria-hidden="true">
-          <Flame />
-        </div>
         <div className="streak-copy">
           <h2>🔥 Ударный режим</h2>
           <p>Статус временно недоступен. Обновите страницу и попробуйте снова.</p>
@@ -59,15 +55,12 @@ export function StreakCard({ compact = false }: { compact?: boolean }) {
 
   return (
     <aside className={`streak-card${compact ? " streak-card-compact" : ""}`}>
-      <div className="streak-icon" aria-hidden="true">
-        <Flame />
-      </div>
       <div className="streak-copy">
         <h2>🔥 Ударный режим</h2>
         <strong className="streak-count">
           Серия: {presentation.days} {dayLabel(presentation.days)}
         </strong>
-        <p>Продлевайте серию каждый день, чтобы поднимать свои товары выше в Marketplace.</p>
+        <p>Продлевайте серию каждый день, чтобы ваши товары стояли выше на маркетплейсе.</p>
         <div
           className="streak-progress"
           role="progressbar"
@@ -80,7 +73,7 @@ export function StreakCard({ compact = false }: { compact?: boolean }) {
         </div>
         <small>
           {presentation.eligible
-            ? "Продвижение активно: больший streak поднимает товары выше"
+            ? "Продвижение активно: чем длиннее серия, тем выше товары"
             : `${presentation.progress}/${PROMOTION_STREAK_DAYS} до начала продвижения`}
         </small>
         <button

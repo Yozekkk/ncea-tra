@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -54,7 +54,7 @@ export function AuthForm({
       ) : null}
       {isRegister ? (
         <div className="form-field">
-          <Label htmlFor="username">Username</Label>
+          <Label htmlFor="username">Имя пользователя</Label>
           <Input
             id="username"
             autoComplete="username"
@@ -93,11 +93,8 @@ export function AuthForm({
         />
         <FieldError id="password-error" message={form.formState.errors.password?.message} />
       </div>
-      <Button
-        className="h-12 w-full rounded-full gradient-btn"
-        disabled={form.formState.isSubmitting}
-      >
-        {form.formState.isSubmitting ? <LoaderCircle className="animate-spin" /> : <ArrowRight />}
+      <Button className="auth-submit" disabled={form.formState.isSubmitting}>
+        {form.formState.isSubmitting ? <LoaderCircle className="animate-spin" /> : null}
         {isRegister ? "Создать аккаунт" : "Войти"}
       </Button>
       <p className="auth-switch">

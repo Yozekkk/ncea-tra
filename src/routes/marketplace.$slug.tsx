@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronLeft } from "lucide-react";
@@ -9,9 +10,11 @@ import {
   formatListingPrice,
   ListingArtwork,
   ListingOwnerActions,
+  useListingPalette,
   marketplaceKeys,
   StatusBadge,
 } from "@/features/marketplace/components";
+import type { MarketplaceListing } from "@/features/community/types";
 import { breadcrumbs, pageHead, serviceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/marketplace/$slug")({
@@ -79,6 +82,9 @@ export const Route = createFileRoute("/marketplace/$slug")({
 function ListingPage() {
   const { slug } = Route.useParams();
   const loaded = Route.useLoaderData();
+  // Без данных от сервера первый кадр в браузере должен совпасть с HTML, поэтому это загрузка.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const listing = useQuery({
     queryKey: marketplaceKeys.listing(slug),
     queryFn: () => getListing(slug),
@@ -86,70 +92,96 @@ function ListingPage() {
     initialDataUpdatedAt: loaded?.loadedAt,
     staleTime: loaded?.listing ? 60_000 : 0,
   });
-  if (listing.isLoading)
+  if (listing.isLoading || (!loaded?.listing && !hydrated))
     return (
       <CommunityShell>
         <LoadingPanel />
       </CommunityShell>
     );
-  if (listing.error || !listing.data)
+  if (listing.error)
     return (
       <CommunityShell>
-        <ErrorPanel message={listing.error?.message ?? "Объявление не найдено"} />
+        <ErrorPanel message={listing.error.message} />
       </CommunityShell>
     );
-  const item = listing.data;
+  if (!listing.data)
+    return (
+      <CommunityShell>
+        <section className="community-section status-page">
+          <div>
+            <h1>Объявление не найдено</h1>
+            <p>Возможно, его сняли с публикации или адрес изменился.</p>
+            <Link to="/marketplace" className="community-button">
+              Открыть маркетплейс
+            </Link>
+          </div>
+          <img src="/images/voxel/minecraft-chest.png" alt="" width={300} height={300} />
+        </section>
+      </CommunityShell>
+    );
+  return <ListingDetail item={listing.data} />;
+}
+
+function ListingDetail({ item }: { item: MarketplaceListing }) {
   const showcase = item.listing_source === "agency" ? getShowcase(item.slug) : undefined;
+  const palette = useListingPalette(item);
+  const gallery = item.image_url ? [] : (item.marketplace_listing_images?.slice(1) ?? []);
   return (
     <CommunityShell>
       <section className="community-section">
         <Link to="/marketplace" className="back-link">
-          <ChevronLeft />
+          <ChevronLeft aria-hidden="true" />
           Маркетплейс
         </Link>
-        <article className="listing-detail">
+        <article className="listing-detail" style={palette.style}>
           <div className="listing-gallery">
-            {item.image_url || (showcase && !item.marketplace_listing_images?.length) ? (
-              <ListingArtwork
-                listing={item}
-                className={showcase ? "listing-cover" : "listing-placeholder"}
-                priority
-                sizes="(max-width: 820px) calc(100vw - 30px), 680px"
-              />
-            ) : item.marketplace_listing_images?.length ? (
-              item.marketplace_listing_images.map((image) =>
-                image.signed_url ? (
-                  <img
-                    key={image.id}
-                    src={image.signed_url}
-                    alt={image.alt_text ?? item.title}
-                    width={1200}
-                    height={800}
-                  />
-                ) : null,
-              )
-            ) : (
-              <div className="listing-placeholder">Скоро будет добавлена картинка</div>
+            <ListingArtwork
+              listing={item}
+              className={showcase ? "listing-cover" : "listing-cover listing-cover-uploaded"}
+              priority
+              sizes="(max-width: 820px) calc(100vw - 32px), 580px"
+              onLoad={palette.onArtworkLoad}
+            />
+            {gallery.map((image) =>
+              image.signed_url ? (
+                <img
+                  key={image.id}
+                  src={image.signed_url}
+                  alt={image.alt_text ?? item.title}
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                />
+              ) : null,
             )}
           </div>
           <div className="listing-copy">
             <div className="listing-card-kicker">
               <span>{item.marketplace_categories?.name}</span>
-              {item.listing_source === "agency" ? (
-                <span className="listing-agency-badge">От агентства</span>
-              ) : null}
-              <StatusBadge status={item.status} />
+              {item.status === "published" ? null : <StatusBadge status={item.status} />}
             </div>
             <h1>{item.title}</h1>
+            <p className="listing-lead">{item.short_description}</p>
             <strong className="listing-price">
               {formatListingPrice(item.price_amount, item.currency_code, item.price_text)}
             </strong>
-            <p className="listing-lead">{item.short_description}</p>
-            <p className="user-content">{item.description}</p>
+            {showcase ? (
+              <Link to={showcase.service} className="listing-service">
+                {showcase.service === "/services" ? "Все услуги NCEA" : "Об услуге и как заказать"}
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            ) : null}
+            {item.description && item.description !== item.short_description ? (
+              <p className="listing-description">{item.description}</p>
+            ) : null}
             <dl>
               <div>
                 <dt>Продавец</dt>
-                <dd>{item.profiles?.username ?? "Участник NCEA"}</dd>
+                <dd>
+                  {item.listing_source === "agency"
+                    ? "Агентство NCEA"
+                    : (item.profiles?.username ?? "Участник NCEA")}
+                </dd>
               </div>
               <div>
                 <dt>Создано</dt>
@@ -168,12 +200,6 @@ function ListingPage() {
                 </div>
               ) : null}
             </dl>
-            {showcase ? (
-              <Link to={showcase.service} className="community-button-secondary listing-service">
-                {showcase.service === "/services" ? "Все услуги NCEA" : "Об услуге и как заказать"}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            ) : null}
           </div>
         </article>
         <ListingOwnerActions listing={item} />

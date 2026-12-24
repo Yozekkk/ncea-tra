@@ -9,17 +9,12 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
-import { MotionConfig } from "motion/react";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { InteractiveGridBackground } from "@/components/site/InteractiveGridBackground";
-import { I, LOGO_ROUND } from "@/components/site/ui";
+import { CommunityShell } from "@/features/community/CommunityShell";
 import { CurrencyProvider } from "@/lib/currency";
 import { AuthProvider } from "@/features/auth/AuthProvider";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_URL } from "../lib/seo";
-import { CHROME_MOTION_DURATION, CHROME_MOTION_EASE } from "../lib/motion";
 
 const Toaster = lazy(() =>
   import("@/components/ui/sonner").then((module) => ({ default: module.Toaster })),
@@ -52,42 +47,26 @@ function RouteEffects() {
 
 function NotFoundComponent() {
   return (
-    <div className="ncea-status-page relative min-h-screen overflow-hidden bg-white text-stone-950">
-      <div className="noise fixed inset-0 opacity-[.06] pointer-events-none" />
-      <SiteHeader />
-      <main className="relative z-10 min-h-[82vh] flex items-center justify-center px-4 pt-24 pb-16">
-        <div className="ncea-status-panel max-w-2xl rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-[0_28px_80px_rgba(24,24,27,.1)] sm:p-12">
-          <img
-            src={LOGO_ROUND}
-            alt="NCEA"
-            width={112}
-            height={112}
-            className="round-brand-image mx-auto h-28 w-28"
-          />
-          <div className="mt-4 font-display text-8xl sm:text-9xl font-black gradient-text">404</div>
-          <h1 className="mt-3 font-display text-2xl sm:text-4xl font-bold">Страница не найдена</h1>
-          <p className="mx-auto mt-4 max-w-lg text-sm text-stone-500 sm:text-base">
-            Возможно, адрес изменился или такой страницы больше нет. Вернитесь на главную либо
-            откройте каталог услуг NCEA.
+    <CommunityShell>
+      <section className="community-section status-page">
+        <div>
+          <h1>Страница не найдена</h1>
+          <p>
+            Ошибка 404. Возможно, адрес изменился или такой страницы больше нет. Вернитесь на
+            главную или откройте каталог услуг NCEA.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/"
-              className="inline-flex h-12 items-center gap-2 rounded-full gradient-btn px-6 font-medium"
-            >
-              <I.Home className="h-4 w-4" /> На главную
+          <div className="community-actions">
+            <Link to="/" className="community-button">
+              На главную
             </Link>
-            <Link
-              to="/services"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-stone-200 bg-white px-6 font-medium shadow-sm"
-            >
-              Посмотреть услуги <I.Arrow className="h-4 w-4" />
+            <Link to="/services" className="community-button-secondary">
+              Посмотреть услуги
             </Link>
           </div>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+        <img src="/images/voxel/minecraft-compass.png" alt="" width={160} height={160} />
+      </section>
+    </CommunityShell>
   );
 }
 
@@ -103,33 +82,33 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   }, [normalizedError]);
 
   return (
-    <div className="ncea-status-page relative flex min-h-screen items-center justify-center bg-white px-4 text-stone-950">
-      <div className="noise fixed inset-0 opacity-[.06] pointer-events-none" />
-      <div className="ncea-status-panel relative max-w-md rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-[0_28px_80px_rgba(24,24,27,.1)]">
-        <img src={LOGO_ROUND} alt="NCEA" className="round-brand-image mx-auto h-20 w-20" />
-        <h1 className="mt-5 font-display text-2xl font-bold">Страница не загрузилась</h1>
-        <p className="mt-3 text-sm text-stone-500">
-          Произошла техническая ошибка. Попробуйте загрузить страницу повторно или вернитесь на
-          главную.
-        </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex h-11 items-center justify-center rounded-full gradient-btn px-5 text-sm font-medium"
-          >
-            Повторить
-          </button>
-          <a
-            href="/"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-stone-200 bg-white px-5 text-sm font-medium shadow-sm"
-          >
-            На главную
-          </a>
-        </div>
-      </div>
+    <div className="ref-site">
+      <main className="community-main">
+        <section className="community-section status-page">
+          <div>
+            <h1>Страница не загрузилась</h1>
+            <p>
+              Произошла техническая ошибка. Попробуйте загрузить страницу повторно или вернитесь на
+              главную.
+            </p>
+            <div className="community-actions">
+              <button
+                type="button"
+                className="community-button"
+                onClick={() => {
+                  router.invalidate();
+                  reset();
+                }}
+              >
+                Повторить
+              </button>
+              <a href="/" className="community-button-secondary">
+                На главную
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
@@ -203,15 +182,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <CurrencyProvider>
-          <MotionConfig
-            reducedMotion="user"
-            transition={{ duration: CHROME_MOTION_DURATION.normal, ease: CHROME_MOTION_EASE }}
-          >
-            <InteractiveGridBackground />
-            <RouteEffects />
-            <Outlet />
-            <DeferredToaster />
-          </MotionConfig>
+          <RouteEffects />
+          <Outlet />
+          <DeferredToaster />
         </CurrencyProvider>
       </AuthProvider>
     </QueryClientProvider>

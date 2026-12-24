@@ -1,22 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  BadgeCheck,
-  BarChart3,
-  Boxes,
-  CalendarDays,
-  CheckCircle2,
-  Code2,
-  Gamepad2,
-  Headphones,
-  Monitor,
-  PackageOpen,
-  Palette,
-  Send,
-  ServerCog,
-  UsersRound,
-} from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight, Gamepad2, Send } from "lucide-react";
+import { InteractiveGridBackground } from "@/components/site/InteractiveGridBackground";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ReviewsSection } from "@/components/site/ReviewsSection";
@@ -24,13 +9,6 @@ import { TikTokMark, TikTokSection, TIKTOK_CHANNELS } from "@/components/site/Ti
 import { SERVICE_ART } from "@/lib/service-art";
 import { ORGANIZATION, pageHead, SITE_URL } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
-import {
-  WORKERS_MOTION_VIEWPORT,
-  workersDirectionalReveal,
-  workersHeadingReveal,
-  workersItemReveal,
-  workersStaggerContainer,
-} from "@/lib/motion";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -64,310 +42,225 @@ const featured = ["plugins", "modpacks", "server-setup", "websites", "design", "
   .map((id) => SERVICES.find((service) => service.id === id))
   .filter(Boolean) as typeof SERVICES;
 
-const SERVICE_PRESENTATION = [
-  {
-    icon: Code2,
-    label: "Плагины",
-    assets: SERVICE_ART.plugins,
-    layout: "wide",
-    art: "command",
-  },
-  {
-    icon: PackageOpen,
-    label: "Сборки",
-    assets: SERVICE_ART.modpacks,
-    layout: "standard",
-    art: "chest",
-  },
-  {
-    icon: ServerCog,
-    label: "Сервер",
-    assets: SERVICE_ART.server,
-    layout: "standard",
-    art: "crafter",
-  },
-  {
-    icon: Monitor,
-    label: "Сайты",
-    assets: SERVICE_ART.websites,
-    layout: "feature",
-    art: "bookshelf",
-  },
-  {
-    icon: Palette,
-    label: "Дизайн",
-    assets: SERVICE_ART.design,
-    layout: "compact",
-    art: "enchanting",
-  },
-  {
-    icon: CalendarDays,
-    label: "Ивенты",
-    assets: SERVICE_ART.events,
-    layout: "wide-compact",
-    art: "event",
-  },
-] as const;
+const ART: Record<string, keyof typeof SERVICE_ART> = {
+  plugins: "plugins",
+  modpacks: "modpacks",
+  "server-setup": "server",
+  websites: "websites",
+  design: "design",
+  events: "events",
+};
 
 const STATS = [
-  [UsersRound, "7+", "специалистов"],
-  [Boxes, "12", "направлений"],
-  [CheckCircle2, "50+", "выполненных задач"],
-  [Headphones, "7/7", "связь с командой"],
+  ["7+", "специалистов"],
+  ["12", "направлений"],
+  ["50+", "выполненных задач"],
+  ["7/7", "связь с командой"],
 ] as const;
+
+/**
+ * Постройка из блоков, по одному на каждое направление с главной.
+ * Координаты в клетках: x вправо-вниз, y влево-вниз, z вверх. Порядок задаёт перекрытие.
+ */
+const HERO_BLOCKS = [
+  { block: SERVICE_ART.server[0].src, x: 0, y: 1, z: 0 },
+  { block: SERVICE_ART.websites[0].src, x: 1, y: 0, z: 0 },
+  { block: SERVICE_ART.events[0].src, x: 0, y: 0, z: 1 },
+  { block: SERVICE_ART.plugins[0].src, x: 1, y: 1, z: 0 },
+  { block: SERVICE_ART.design[0].src, x: 0, y: 1, z: 1 },
+  { block: SERVICE_ART.modpacks[0].src, x: 2, y: 0, z: 0 },
+] as const;
+
+function HeroBuild() {
+  return (
+    <div className="hero-build" aria-hidden="true">
+      {HERO_BLOCKS.map(({ block, x, y, z }) => (
+        <img
+          key={block}
+          src={block}
+          alt=""
+          width={300}
+          height={300}
+          style={{ "--x": x - y, "--y": x + y, "--z": z } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
 
 function HomePage() {
   return (
     <div className="ref-site">
+      <InteractiveGridBackground />
       <SiteHeader />
       <main>
         <section className="ref-hero" id="home">
-          <h1>NCEA</h1>
-          <p className="ref-hero-copy">
-            Разработка, оформление и поддержка Minecraft-проектов.
-            <br />
-            Плагины, сборки, сайты, дизайн и серверные решения.
-            <br />
-            Для владельцев проектов, команд и сообществ.
-          </p>
+          <div>
+            <h1>NCEA</h1>
+            <div className="ref-hero-copy">
+              <p>Разработка, оформление и поддержка Minecraft-проектов</p>
+              <p>
+                Плагины, сборки, сайты, дизайн и серверные решения. Для владельцев проектов, команд
+                и сообществ.
+              </p>
+            </div>
+            <div className="community-actions">
+              <a className="community-button" href={ORDER} target="_blank" rel="noreferrer">
+                Обсудить проект
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+              <Link className="community-button-secondary" to="/services">
+                Все 12 услуг
+              </Link>
+            </div>
+          </div>
+          <HeroBuild />
         </section>
 
-        <motion.section
-          className="ref-promos"
-          variants={workersStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={WORKERS_MOTION_VIEWPORT}
-        >
-          <motion.div className="ref-promo-motion" variants={workersDirectionalReveal("left")}>
-            <a className="ref-promo ref-promo-orange" href={ORDER} target="_blank" rel="noreferrer">
-              <span className="ref-promo-icon">
-                <BadgeCheck />
-              </span>
-              <span>
-                <small>РАЗРАБОТКА</small>
-                <strong>Проект под ключ</strong>
-                <em>Плагины · сборка · сайт · оформление</em>
-              </span>
-              <b>
-                Обсудить проект <ArrowUpRight />
-              </b>
-            </a>
-          </motion.div>
-          <motion.div className="ref-promo-motion" variants={workersDirectionalReveal("right")}>
-            <a className="ref-promo ref-promo-channel" href={TG} target="_blank" rel="noreferrer">
-              <span className="ref-promo-icon">
-                <BarChart3 />
-              </span>
-              <span>
-                <small>СООБЩЕСТВО</small>
-                <strong>Telegram NCEA</strong>
-                <em>Новости, кейсы и обновления агентства</em>
-              </span>
-              <i className="ref-promo-chart" />
-              <b>
-                Перейти <ArrowUpRight />
-              </b>
-            </a>
-          </motion.div>
-          <motion.div className="ref-promo-motion ref-partner-motion" variants={workersItemReveal}>
-            <a
-              className="ref-partner"
-              href="https://my.awas.ovh/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="ref-partner-mark" aria-hidden="true">
-                <ServerCog />
-              </span>
-              <span className="ref-partner-copy">
-                <small>ОФИЦИАЛЬНЫЙ ПАРТНЁР NCEA</small>
-                <strong>Надёжный хостинг для ваших игровых проектов</strong>
-              </span>
-              <span className="ref-partner-action">
-                Перейти на хостинг <ArrowUpRight aria-hidden="true" />
-              </span>
-            </a>
-          </motion.div>
-        </motion.section>
+        <dl className="ref-stats">
+          {STATS.map(([value, label]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
 
-        <motion.section
-          className="ref-stats"
-          variants={workersStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={WORKERS_MOTION_VIEWPORT}
-        >
-          {STATS.map(([Icon, value, label]) => (
-            <motion.div className="ref-stat-motion" variants={workersItemReveal} key={label}>
-              <article>
-                <Icon />
-                <span>
-                  <strong>{value}</strong>
-                  <small>{label}</small>
+        <section className="ref-services" aria-labelledby="services-title">
+          <header className="section-heading">
+            <h2 id="services-title">Разработка и контент</h2>
+            <p>
+              Реальные услуги команды, без калькуляторов и скрытых пакетов. Задачу и формат
+              обсуждаем напрямую.
+            </p>
+          </header>
+          <div className="ref-service-grid">
+            {featured.map((service) => (
+              <article className="ref-service-card" key={service.id}>
+                <div className="ref-service-content">
+                  <h3>
+                    <Link to={service.path}>{service.title}</Link>
+                  </h3>
+                  <p>{service.short}</p>
+                  <ul className="ref-tags" aria-label="Что используем">
+                    {TAGS[service.id].map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <div className="ref-service-links">
+                    <Link
+                      to={service.path}
+                      className="text-link"
+                      aria-label={`Подробнее: ${service.title}`}
+                    >
+                      Подробнее
+                    </Link>
+                    <a
+                      href={ORDER}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-link text-link-accent"
+                      aria-label={`Заказать: ${service.title}`}
+                    >
+                      Заказать <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+                <span className="ref-voxel-stage" aria-hidden="true">
+                  {SERVICE_ART[ART[service.id]].map((asset) => (
+                    <img
+                      className={`ref-voxel ref-voxel--${asset.role}`}
+                      src={asset.src}
+                      alt=""
+                      width={300}
+                      height={300}
+                      loading="lazy"
+                      key={asset.src}
+                    />
+                  ))}
                 </span>
               </article>
-            </motion.div>
-          ))}
-        </motion.section>
-
-        <motion.section
-          className="ref-services"
-          variants={workersStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={WORKERS_MOTION_VIEWPORT}
-        >
-          <motion.header variants={workersHeadingReveal}>
-            <p>УСЛУГИ NCEA</p>
-            <h2>Разработка и контент</h2>
-            <span>
-              Реальные услуги команды — без калькуляторов и скрытых пакетов. Задачу и формат
-              обсуждаем напрямую.
-            </span>
-          </motion.header>
-          <motion.div className="ref-service-grid" variants={workersStaggerContainer}>
-            {featured.map((service, index) => {
-              const presentation = SERVICE_PRESENTATION[index];
-              const Icon = presentation.icon;
-              return (
-                <motion.div
-                  className={`ref-service-card-motion ref-service-card-motion--${presentation.layout}`}
-                  key={service.id}
-                  variants={workersDirectionalReveal(index % 2 === 0 ? "left" : "right")}
-                >
-                  <article className={`ref-service-card ref-service-card--${presentation.layout}`}>
-                    <div className="ref-service-content">
-                      <div className="ref-service-top">
-                        <span>
-                          <Icon />
-                          {presentation.label}
-                        </span>
-                        <a href={ORDER} target="_blank" rel="noreferrer">
-                          Заказать <ArrowUpRight />
-                        </a>
-                      </div>
-                      <h3>{service.title}</h3>
-                      <p>{service.short}</p>
-                      <div className="ref-tags">
-                        {TAGS[service.id].map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                      <Link to={service.path} className="ref-service-more">
-                        Подробнее о направлении <ArrowUpRight />
-                      </Link>
-                    </div>
-                    <span
-                      className={`ref-voxel-wrap ref-voxel-wrap--${presentation.art}`}
-                      aria-hidden="true"
-                    >
-                      <span className="ref-voxel-stage">
-                        {presentation.assets.map((asset) => (
-                          <img
-                            className={`ref-voxel ref-voxel--${asset.role}`}
-                            src={asset.src}
-                            alt=""
-                            loading="lazy"
-                            key={asset.src}
-                          />
-                        ))}
-                      </span>
-                    </span>
-                  </article>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-          <div className="ref-all-services">
-            <Link to="/services">
-              Все 12 услуг <ArrowUpRight />
-            </Link>
+            ))}
           </div>
-        </motion.section>
+        </section>
+
+        <section className="ref-promos" aria-label="Проект под ключ и хостинг">
+          <a className="ref-promo" href={ORDER} target="_blank" rel="noreferrer">
+            <span>
+              <strong>Проект под ключ</strong>
+              <span>Плагины, сборка, сайт и оформление одной командой</span>
+            </span>
+            <span className="ref-promo-action">
+              Обсудить проект <ArrowUpRight aria-hidden="true" />
+            </span>
+          </a>
+          <a
+            className="ref-partner"
+            href="https://my.awas.ovh/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>
+              <strong>Надёжный хостинг для ваших игровых проектов</strong>
+              <span>Официальный партнёр NCEA</span>
+            </span>
+            <span className="ref-promo-action">
+              Перейти на хостинг <ArrowUpRight aria-hidden="true" />
+            </span>
+          </a>
+        </section>
 
         <ReviewsSection />
 
         <TikTokSection />
 
-        <motion.section
-          className="ref-community"
-          id="contacts"
-          variants={workersStaggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={WORKERS_MOTION_VIEWPORT}
-        >
-          <motion.div className="ref-footer-heading" variants={workersHeadingReveal}>
-            <p>СООБЩЕСТВА</p>
-            <h2>Оставайтесь на связи</h2>
-          </motion.div>
-          <motion.div className="ref-community-grid" variants={workersStaggerContainer}>
-            <motion.div
-              className="ref-social-card-motion"
-              variants={workersDirectionalReveal("left")}
+        <section className="ref-community" id="contacts" aria-labelledby="contacts-title">
+          <header className="section-heading">
+            <h2 id="contacts-title">Оставайтесь на связи</h2>
+          </header>
+          <div className="ref-community-grid">
+            <a className="ref-social-card ref-telegram" href={TG} target="_blank" rel="noreferrer">
+              <Send aria-hidden="true" />
+              <span>
+                <strong>Telegram</strong>
+                <span>@ncea_official: новости, кейсы и обновления агентства</span>
+              </span>
+              <b>
+                Подписаться <ArrowUpRight aria-hidden="true" />
+              </b>
+            </a>
+            <a
+              className="ref-social-card ref-discord"
+              href={DISCORD}
+              target="_blank"
+              rel="noreferrer"
             >
-              <a
-                className="ref-social-card ref-telegram"
-                href={TG}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>
-                  <Send />
-                  <b>Telegram</b>
-                  <small>@ncea_official</small>
-                </span>
-                <strong>
-                  Подписаться <ArrowUpRight />
-                </strong>
-              </a>
-            </motion.div>
-            <motion.div
-              className="ref-social-card-motion"
-              variants={workersDirectionalReveal("right")}
-            >
-              <a
-                className="ref-social-card ref-discord"
-                href={DISCORD}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>
-                  <Gamepad2 className="ref-discord-glyph" />
-                  <b>Discord</b>
-                  <small>Сервер NCEA</small>
-                </span>
-                <strong>
-                  Вступить <ArrowUpRight />
-                </strong>
-              </a>
-            </motion.div>
-          </motion.div>
-          <motion.div className="ref-community-tiktok" variants={workersStaggerContainer}>
+              <Gamepad2 aria-hidden="true" />
+              <span>
+                <strong>Discord</strong>
+                <span>Сервер NCEA</span>
+              </span>
+              <b>
+                Вступить <ArrowUpRight aria-hidden="true" />
+              </b>
+            </a>
+          </div>
+          <p className="ref-community-tiktok">
+            <TikTokMark />
+            <span>TikTok:</span>
             {TIKTOK_CHANNELS.map((channel) => (
-              <motion.a
+              <a
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`ref-community-tiktok-link ref-community-tiktok-link--${channel.kind}`}
-                variants={workersItemReveal}
-                whileTap={{ scale: 0.985 }}
                 aria-label={`Открыть TikTok ${channel.name} в новой вкладке`}
                 key={channel.href}
               >
-                <span className="ref-community-tiktok-icon">
-                  <TikTokMark />
-                </span>
-                <span>
-                  <small>TikTok · {channel.badge}</small>
-                  <strong>{channel.name}</strong>
-                </span>
-                <ArrowUpRight />
-              </motion.a>
+                {channel.name}
+              </a>
             ))}
-          </motion.div>
-        </motion.section>
+          </p>
+        </section>
       </main>
       <SiteFooter />
     </div>

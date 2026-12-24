@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { updateProfile } from "@/features/auth/api";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { profileSchema, type ProfileValues } from "@/features/auth/schemas";
 import { CommunityHero, CommunityShell, LoadingPanel } from "@/features/community/CommunityShell";
+import { LoginPrompt } from "@/features/forum/components";
 import { StreakCard } from "@/features/streak/components";
 
 export const Route = createFileRoute("/profile")({
@@ -29,17 +30,11 @@ function ProfilePage() {
     return (
       <CommunityShell>
         <section className="community-section">
-          <div className="community-state">
-            <strong>Войдите, чтобы открыть профиль</strong>
-            <div className="community-actions">
-              <Link to="/login" search={{ redirect: "/profile" }} className="community-button">
-                Войти
-              </Link>
-              <Link to="/register" className="community-button-secondary">
-                Регистрация
-              </Link>
-            </div>
-          </div>
+          <CommunityHero
+            title="Личный кабинет"
+            description="Профиль участника NCEA, ударный режим и ваши объявления."
+          />
+          <LoginPrompt action="открыть профиль" redirect="/profile" />
         </section>
       </CommunityShell>
     );
@@ -72,14 +67,13 @@ function ProfileEditor() {
     <CommunityShell>
       <section className="community-section">
         <CommunityHero
-          eyebrow="ВАШ АККАУНТ"
           title={auth.profile?.username ?? "Профиль"}
           description="Короткая публичная карточка участника NCEA."
         />
         <StreakCard />
         <form className="profile-card" onSubmit={submit}>
           <div className="form-field">
-            <Label htmlFor="profile-username">Username</Label>
+            <Label htmlFor="profile-username">Имя пользователя</Label>
             <Input id="profile-username" autoComplete="username" {...form.register("username")} />
             {form.formState.errors.username ? (
               <p className="field-error">{form.formState.errors.username.message}</p>
@@ -99,13 +93,8 @@ function ProfileEditor() {
             </p>
           ) : null}
           <div className="community-actions">
-            <Button className="rounded-full">Сохранить изменения</Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="rounded-full"
-              onClick={() => void auth.logout()}
-            >
+            <Button>Сохранить изменения</Button>
+            <Button type="button" variant="outline" onClick={() => void auth.logout()}>
               Выйти
             </Button>
           </div>

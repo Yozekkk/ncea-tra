@@ -55,7 +55,7 @@ export function LoginPrompt({
     <div className="write-prompt">
       <div>
         <strong>Войдите, чтобы {action}</strong>
-        <p>Читать материалы можно без регистрации.</p>
+        {redirect.startsWith("/forum") ? <p>Читать темы можно без регистрации.</p> : null}
       </div>
       <div className="community-actions">
         <Link to="/login" search={{ redirect }} className="community-button">
@@ -86,7 +86,6 @@ export function TopicList({ topics }: { topics: ForumTopic[] }) {
           params={{ slug: topic.slug }}
           className="topic-row"
         >
-          <span className="activity-rail" aria-hidden="true" />
           {topic.image_url ? <TopicCover src={topic.image_url} title={topic.title} /> : null}
           <div className="topic-row-main">
             <div className="topic-flags">
@@ -228,7 +227,7 @@ export function TopicComposer({
             {mutation.error.message}
           </p>
         ) : null}
-        <Button className="rounded-full" disabled={mutation.isPending}>
+        <Button disabled={mutation.isPending}>
           <Send />
           {mutation.isPending ? "Создание…" : "Создать тему"}
         </Button>
@@ -285,7 +284,7 @@ export function ReplyComposer({ topic }: { topic: ForumTopic }) {
           {mutation.error.message}
         </p>
       ) : null}
-      <Button className="rounded-full" disabled={mutation.isPending}>
+      <Button disabled={mutation.isPending}>
         <Send />
         {mutation.isPending ? "Отправка…" : "Ответить"}
       </Button>

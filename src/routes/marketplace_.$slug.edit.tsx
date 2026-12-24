@@ -69,7 +69,6 @@ function EditListingPage() {
           <ChevronLeft />К объявлению
         </Link>
         <CommunityHero
-          eyebrow="РЕДАКТИРОВАНИЕ"
           title={listing.data.title}
           description="Сохранение опубликованного объявления вернёт его в черновики."
         />

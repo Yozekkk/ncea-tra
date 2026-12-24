@@ -12,7 +12,7 @@ import {
 import type { ForumPost, MarketplaceListing } from "@/features/community/types";
 import { deletePost, getLatestTopics, updateTopic } from "@/features/forum/api";
 import { formatCommunityDate, forumKeys } from "@/features/forum/components";
-import { marketplaceKeys } from "@/features/marketplace/components";
+import { LISTING_STATUS_LABELS, marketplaceKeys } from "@/features/marketplace/components";
 import { getSupabaseClient } from "@/lib/supabase";
 
 export const Route = createFileRoute("/admin")({
@@ -193,7 +193,7 @@ function AdminWorkspace() {
                     <strong>{listing.title}</strong>
                   </Link>
                   <p>
-                    {listing.profiles?.username} · {listing.status} ·{" "}
+                    {listing.profiles?.username} · {LISTING_STATUS_LABELS[listing.status]} ·{" "}
                     {formatCommunityDate(listing.created_at)}
                   </p>
                 </div>
@@ -261,9 +261,8 @@ function AdminPage() {
     <CommunityShell>
       <section className="community-section">
         <CommunityHero
-          eyebrow="ЗАЩИЩЁННАЯ ЗОНА"
           title="Модерация NCEA"
-          description="Forum и Marketplace используют тот же аккаунт и canonical role из user_roles."
+          description="Темы и сообщения форума, объявления маркетплейса."
         />
         <AdminWorkspace />
       </section>

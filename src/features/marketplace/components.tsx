@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Archive, Flame, ImagePlus, Pencil, Plus, Send, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +27,7 @@ import {
   uploadListingImages,
 } from "./api";
 import { getShowcase, showcaseImage } from "./catalog";
+import { categoryPalette, paletteFromImage, type CardPalette } from "./palette";
 import {
   listingSchema,
   MARKETPLACE_IMAGE_MAX_COUNT,
@@ -63,19 +64,44 @@ export function formatListingDate(value: string) {
   );
 }
 
-const CARD_SIZES = "(max-width: 640px) calc(100vw - 30px), (max-width: 920px) 48vw, 280px";
+const CARD_SIZES =
+  "(max-width: 640px) calc(50vw - 22px), (max-width: 920px) calc(33vw - 24px), 280px";
+
+/** Подпись места, где у объявления ещё нет картинки. */
+const NO_IMAGE = "Скоро будет добавлена картинка";
+
+/** Цвета карточки: из каталога, из загруженной картинки или спокойные по категории. */
+export function useListingPalette(listing: MarketplaceListing) {
+  const uploaded = listing.image_url || listing.marketplace_listing_images?.[0]?.signed_url;
+  const known = uploaded ? undefined : getShowcase(listing.slug)?.palette;
+  const [measured, setMeasured] = useState<{ source: string; palette: CardPalette }>();
+  const palette =
+    known ??
+    (measured && measured.source === uploaded ? measured.palette : undefined) ??
+    categoryPalette(listing.marketplace_categories?.slug);
+  return {
+    style: { "--card-surface": palette.surface, "--card-accent": palette.accent } as CSSProperties,
+    onArtworkLoad: (image: HTMLImageElement) => {
+      if (known || !uploaded) return;
+      const next = paletteFromImage(image);
+      if (next) setMeasured({ source: uploaded, palette: next });
+    },
+  };
+}
 
 export function ListingArtwork({
   listing,
   className,
   priority = false,
   sizes = CARD_SIZES,
+  onLoad,
 }: {
   listing: MarketplaceListing;
   className?: string;
   /** Обложка на первом экране: грузится сразу, а не лениво. */
   priority?: boolean;
   sizes?: string;
+  onLoad?: (image: HTMLImageElement) => void;
 }) {
   const cover = listing.marketplace_listing_images?.[0];
   const uploaded = listing.image_url || cover?.signed_url;
@@ -84,41 +110,58 @@ export function ListingArtwork({
     !uploaded && listing.listing_source === "agency" ? getShowcase(listing.slug) : undefined;
   const artwork = showcase ? showcaseImage(showcase.art) : undefined;
   const source = uploaded || artwork?.src;
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [source]);
+  // Чтобы прочитать цвета чужой картинки, нужен CORS. Без него показываем её как обычно.
+  const [attempt, setAttempt] = useState<"cors" | "plain" | "failed">("cors");
+  const image = useRef<HTMLImageElement>(null);
+  const handleLoad = useRef(onLoad);
+  handleLoad.current = onLoad;
+  useEffect(() => {
+    setAttempt("cors");
+    // Картинка из HTML сервера могла загрузиться раньше, чем заработал React.
+    if (image.current?.complete && image.current.naturalWidth) handleLoad.current?.(image.current);
+  }, [source]);
   return (
     <div className={className}>
-      {source && !failed ? (
+      {source && attempt !== "failed" ? (
         <img
+          key={attempt}
+          ref={image}
           src={source}
           srcSet={artwork?.srcSet}
           sizes={artwork ? sizes : undefined}
           alt={showcase?.alt ?? cover?.alt_text ?? listing.title}
-          width={artwork ? 560 : 640}
-          height={artwork ? 560 : 480}
+          width={560}
+          height={560}
+          crossOrigin={uploaded && attempt === "cors" ? "anonymous" : undefined}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
-          onError={() => setFailed(true)}
+          onLoad={(event) => handleLoad.current?.(event.currentTarget)}
+          onError={() => setAttempt(uploaded && attempt === "cors" ? "plain" : "failed")}
         />
       ) : (
         <span className="listing-placeholder-copy">
           <ImagePlus aria-hidden="true" />
-          Скоро будет добавлена картинка
+          {NO_IMAGE}
         </span>
       )}
     </div>
   );
 }
 
+export const LISTING_STATUS_LABELS: Record<MarketplaceListing["status"], string> = {
+  draft: "Черновик",
+  pending_review: "На проверке",
+  published: "Опубликовано",
+  archived: "В архиве",
+};
+
 export function StatusBadge({ status }: { status: MarketplaceListing["status"] }) {
-  const labels = {
-    draft: "Черновик",
-    pending_review: "На проверке",
-    published: "Опубликовано",
-    archived: "В архиве",
-  };
-  return <span className={`listing-status listing-status-${status}`}>{labels[status]}</span>;
+  return (
+    <span className={`listing-status listing-status-${status}`}>
+      {LISTING_STATUS_LABELS[status]}
+    </span>
+  );
 }
 
 export function ListingCard({
@@ -132,72 +175,44 @@ export function ListingCard({
 }) {
   const isAgency = listing.listing_source === "agency";
   const Title = ownerView ? "h2" : "h3";
+  const palette = useListingPalette(listing);
   return (
     <Link
       to="/marketplace/$slug"
       params={{ slug: listing.slug }}
       className={`listing-card ${isAgency ? "listing-card-agency" : "listing-card-user"}`}
+      style={palette.style}
     >
-      {isAgency ? (
-        <>
-          <span className="listing-agency-geometry" aria-hidden="true" />
-          <ListingArtwork listing={listing} className="listing-agency-media" priority={priority} />
-          <div className="listing-card-body">
-            <div className="listing-card-kicker">
-              <span className="listing-agency-badge">От агентства</span>
-              <span>{listing.marketplace_categories?.name}</span>
-              {ownerView ? <StatusBadge status={listing.status} /> : null}
-            </div>
-            <Title>{listing.title}</Title>
-            <p>{listing.short_description}</p>
-            <div className="listing-card-footer">
-              <strong>
-                {formatListingPrice(
-                  listing.price_amount,
-                  listing.currency_code,
-                  listing.price_text,
-                )}
-              </strong>
-              <span className="listing-card-action">Подробнее →</span>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="listing-user-preview">
-            <span className="listing-category-pill">{listing.marketplace_categories?.name}</span>
-            <ListingArtwork listing={listing} />
-          </div>
-          <div className="listing-card-body">
-            <div className="listing-card-kicker">
-              {listing.promotion_eligible ? (
-                <span className="listing-promotion">
-                  <Flame aria-hidden="true" /> Серия {listing.effective_streak}
-                </span>
-              ) : (
-                <span>От пользователя</span>
-              )}
-              {ownerView ? <StatusBadge status={listing.status} /> : null}
-            </div>
-            <Title>{listing.title}</Title>
-            <p>{listing.short_description}</p>
-            <div className="listing-card-footer">
-              <strong>
-                {formatListingPrice(
-                  listing.price_amount,
-                  listing.currency_code,
-                  listing.price_text,
-                )}
-              </strong>
-              <span>
-                {listing.profiles?.username ?? "Участник NCEA"} ·{" "}
-                {formatListingDate(listing.created_at)}
-              </span>
-              <span className="listing-card-action">Подробнее →</span>
-            </div>
-          </div>
-        </>
-      )}
+      <ListingArtwork
+        listing={listing}
+        className="listing-media"
+        priority={priority}
+        onLoad={palette.onArtworkLoad}
+      />
+      <div className="listing-card-body">
+        <div className="listing-card-kicker">
+          <span>{listing.marketplace_categories?.name}</span>
+          {listing.promotion_eligible ? (
+            <span className="listing-promotion">
+              <Flame aria-hidden="true" /> Серия {listing.effective_streak}
+            </span>
+          ) : null}
+          {ownerView ? <StatusBadge status={listing.status} /> : null}
+        </div>
+        <Title>{listing.title}</Title>
+        <p>{listing.short_description}</p>
+        <span className="listing-seller">
+          {isAgency
+            ? "От агентства NCEA"
+            : `${listing.profiles?.username ?? "Участник NCEA"}, ${formatListingDate(listing.created_at)}`}
+        </span>
+        <div className="listing-card-footer">
+          <strong>
+            {formatListingPrice(listing.price_amount, listing.currency_code, listing.price_text)}
+          </strong>
+          <span className="listing-card-action">Подробнее</span>
+        </div>
+      </div>
     </Link>
   );
 }
@@ -237,13 +252,20 @@ export function ListingGrid({
 
 export function MarketplaceCreatePrompt() {
   const auth = useAuth();
+  const label = (
+    <>
+      <Plus aria-hidden="true" />
+      Добавить товар
+    </>
+  );
   return auth.user ? (
     <Link to="/marketplace/new" className="community-button">
-      <Plus />
-      Добавить товар
+      {label}
     </Link>
   ) : (
-    <LoginPrompt action="создать объявление" redirect="/marketplace/new" />
+    <Link to="/login" search={{ redirect: "/marketplace/new" }} className="community-button">
+      {label}
+    </Link>
   );
 }
 
@@ -503,7 +525,7 @@ export function ListingForm({
         </p>
       ) : null}
       <div className="community-actions">
-        <Button type="submit" className="rounded-full" disabled={mutation.isPending}>
+        <Button type="submit" disabled={mutation.isPending}>
           {mutation.isPending
             ? "Сохранение…"
             : listing
@@ -513,7 +535,6 @@ export function ListingForm({
         <Button
           type="button"
           variant="outline"
-          className="rounded-full"
           disabled={mutation.isPending}
           onClick={form.handleSubmit((values) => mutation.mutate({ values, submit: true }))}
         >

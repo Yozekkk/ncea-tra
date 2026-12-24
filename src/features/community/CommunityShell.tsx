@@ -18,22 +18,19 @@ export function CommunityShell({ children }: { children: ReactNode }) {
 }
 
 export function CommunityHero({
-  eyebrow,
   title,
   description,
   actions,
 }: {
-  eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   actions?: ReactNode;
 }) {
   return (
     <header className="community-hero">
       <div>
-        <p className="ref-eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
-        <p>{description}</p>
+        {description ? <p>{description}</p> : null}
       </div>
       {actions ? <div className="community-hero-actions">{actions}</div> : null}
     </header>

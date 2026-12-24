@@ -50,7 +50,6 @@ function ForumCategoryPage() {
           Все категории
         </Link>
         <CommunityHero
-          eyebrow="КАТЕГОРИЯ ФОРУМА"
           title={category.data.name}
           description={category.data.description ?? "Обсуждения сообщества NCEA."}
         />

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import {
   CommunityHero,
   CommunityShell,
@@ -28,7 +28,6 @@ function ForumPage() {
     <CommunityShell>
       <section className="community-section">
         <CommunityHero
-          eyebrow="СООБЩЕСТВО"
           title="Форум NCEA"
           description="Обсуждайте разработку, показывайте проекты и находите команду. Читать можно без аккаунта."
         />
@@ -46,25 +45,18 @@ function ForumPage() {
                   params={{ slug: category.slug }}
                   className="category-card"
                 >
-                  <span className="activity-rail" aria-hidden="true" />
-                  <MessageCircle aria-hidden="true" />
-                  <h2>{category.name}</h2>
-                  <p>{category.description}</p>
-                  <span className="card-link">
-                    Открыть <ArrowRight />
+                  <span>
+                    <h2>{category.name}</h2>
+                    <p>{category.description}</p>
                   </span>
+                  <ChevronRight aria-hidden="true" />
                 </Link>
               ))}
             </div>
             <TopicComposer categories={categories.data ?? []} />
           </>
         )}
-        <div className="community-section-heading">
-          <div>
-            <p className="ref-eyebrow">СВЕЖИЕ ОБСУЖДЕНИЯ</p>
-            <h2>Последние темы</h2>
-          </div>
-        </div>
+        <h2 className="community-subtitle">Последние темы</h2>
         {topics.isLoading ? (
           <LoadingPanel />
         ) : topics.error ? (

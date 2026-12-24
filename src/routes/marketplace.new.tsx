@@ -29,7 +29,6 @@ function NewListingPage() {
           Маркетплейс
         </Link>
         <CommunityHero
-          eyebrow="НОВОЕ ПРЕДЛОЖЕНИЕ"
           title="Создать объявление"
           description="Сначала сохраните черновик. Администратор опубликует его после проверки."
         />

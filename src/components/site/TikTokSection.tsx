@@ -1,13 +1,4 @@
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import {
-  CHROME_MOTION_DURATION,
-  CHROME_MOTION_EASE,
-  WORKERS_MOTION_VIEWPORT,
-  workersDirectionalReveal,
-  workersHeadingReveal,
-  workersStaggerContainer,
-} from "@/lib/motion";
 
 export const TIKTOK_CHANNELS = [
   {
@@ -21,7 +12,7 @@ export const TIKTOK_CHANNELS = [
   },
   {
     name: "NCEA Kreativ",
-    badge: "Creative Lab",
+    badge: "Креативный",
     status: "Креативное направление",
     handle: "@ncea_kreativ",
     description: "Эксперименты, необычные форматы, продвижение, креативы и тестовые идеи NCEA.",
@@ -46,60 +37,36 @@ export function TikTokMark({ className = "" }: { className?: string }) {
 
 export function TikTokSection() {
   return (
-    <motion.section
-      className="ref-tiktok"
-      aria-labelledby="tiktok-heading"
-      variants={workersStaggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={WORKERS_MOTION_VIEWPORT}
-    >
-      <motion.header className="ref-tiktok-heading" variants={workersHeadingReveal}>
-        <p>SOCIAL / NCEA</p>
-        <h2 id="tiktok-heading">Два направления. Одна студия.</h2>
-        <span>Следите за основной жизнью NCEA и экспериментами нашей creative-команды.</span>
-      </motion.header>
-      <motion.div className="ref-tiktok-grid" variants={workersStaggerContainer}>
-        {TIKTOK_CHANNELS.map((channel, index) => (
-          <motion.article
-            className={`ref-tiktok-card-motion ref-tiktok-card-motion--${channel.kind}`}
-            variants={workersDirectionalReveal(index === 0 ? "left" : "right")}
+    <section className="ref-tiktok" aria-labelledby="tiktok-heading">
+      <header className="section-heading">
+        <h2 id="tiktok-heading">NCEA в TikTok</h2>
+        <p>Следите за основной жизнью NCEA и экспериментами нашей креативной команды.</p>
+      </header>
+      <div className="ref-tiktok-grid">
+        {TIKTOK_CHANNELS.map((channel) => (
+          <a
+            className={`ref-tiktok-card ref-tiktok-card--${channel.kind}`}
+            href={channel.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Открыть TikTok ${channel.name} в новой вкладке`}
             key={channel.href}
           >
-            <motion.a
-              className={`ref-tiktok-card ref-tiktok-card--${channel.kind}`}
-              href={channel.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Открыть TikTok ${channel.name} в новой вкладке`}
-              whileHover={{ y: -5, scale: 1.006 }}
-              whileTap={{ scale: 0.985 }}
-              transition={{ duration: CHROME_MOTION_DURATION.fast, ease: CHROME_MOTION_EASE }}
-            >
-              <span className="ref-tiktok-card-index" aria-hidden="true">
-                0{index + 1}
-              </span>
-              <div className="ref-tiktok-card-top">
-                <span className="ref-tiktok-icon">
-                  <TikTokMark />
-                </span>
-                <span className="ref-tiktok-badge">{channel.badge}</span>
-              </div>
-              <div className="ref-tiktok-card-copy">
-                <small>{channel.status}</small>
-                <h3>{channel.name}</h3>
-                <p>{channel.description}</p>
-              </div>
-              <footer>
-                <span>{channel.handle}</span>
-                <strong>
-                  Смотреть <ArrowUpRight />
-                </strong>
-              </footer>
-            </motion.a>
-          </motion.article>
+            <TikTokMark className="ref-tiktok-icon" />
+            <div className="ref-tiktok-card-copy">
+              <h3>{channel.name}</h3>
+              <small>{channel.status}</small>
+              <p>{channel.description}</p>
+            </div>
+            <footer>
+              <span>{channel.handle}</span>
+              <strong>
+                Смотреть <ArrowUpRight aria-hidden="true" />
+              </strong>
+            </footer>
+          </a>
         ))}
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 }

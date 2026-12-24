@@ -36,6 +36,10 @@ function MyListingsPage() {
     return (
       <CommunityShell>
         <section className="community-section">
+          <CommunityHero
+            title="Мои объявления"
+            description="Черновики, опубликованные предложения и архив."
+          />
           <LoginPrompt action="управлять объявлениями" redirect="/marketplace/my" />
         </section>
       </CommunityShell>
@@ -44,7 +48,6 @@ function MyListingsPage() {
     <CommunityShell>
       <section className="community-section">
         <CommunityHero
-          eyebrow="ЛИЧНЫЙ КАБИНЕТ"
           title="Мои объявления"
           description="Черновики, опубликованные предложения и архив."
           actions={

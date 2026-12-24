@@ -20,7 +20,6 @@ function RegisterPage() {
     <CommunityShell>
       <section className="auth-page">
         <div className="auth-card">
-          <p className="ref-eyebrow">НОВЫЙ УЧАСТНИК</p>
           <h1>Создать аккаунт</h1>
           <p>Один аккаунт для форума, маркетплейса и управления своими публикациями.</p>
           {!auth.ready ? (

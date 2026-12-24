@@ -1,4 +1,5 @@
 import type { MarketplaceListing } from "../community/types";
+import type { CardPalette } from "./palette";
 
 /**
  * Витрина агентства: обложки и закреплённый порядок карточек.
@@ -32,6 +33,8 @@ interface ShowcaseEntry {
   slug: string;
   /** Имя файла в /images/marketplace без суффикса ширины; хеш меняется вместе с картинкой. */
   art: string;
+  /** Цвета карточки, посчитанные по этой обложке функцией `paletteFromPixels`. */
+  palette: CardPalette;
   /** Надпись на обложке для alt-текста. */
   alt: string;
   service: ServicePath;
@@ -47,18 +50,21 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "plugin-development-1a2b3c03",
     art: "plugin-development.d0b60016",
+    palette: { surface: "oklch(0.300 0.053 50)", accent: "oklch(0.830 0.115 54)" },
     alt: "Плагин на Java: обложка услуги с роботом из блоков",
     service: "/plugins",
   },
   {
     slug: "custom-spawn-build-1a2b3c06",
     art: "custom-build.79f6c73a",
+    palette: { surface: "oklch(0.300 0.056 50)", accent: "oklch(0.830 0.115 46)" },
     alt: "Постройка на заказ: обложка услуги с блочной постройкой",
     service: "/maps",
   },
   {
     slug: "turnkey-server-bundle",
     art: "turnkey-server-bundle.2629d2c0",
+    palette: { surface: "oklch(0.300 0.084 265)", accent: "oklch(0.830 0.115 267)" },
     alt: "Сборка под ключ: обложка услуги с рюкзаком из блоков",
     service: "/server-setup",
     listing: {
@@ -70,6 +76,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "turnkey-website",
     art: "turnkey-website.9b854b91",
+    palette: { surface: "oklch(0.300 0.065 48)", accent: "oklch(0.830 0.115 48)" },
     alt: "Сайт под ключ: обложка услуги с монитором из блоков",
     service: "/websites",
     listing: {
@@ -81,6 +88,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "mod-development",
     art: "mod-development.b34e1881",
+    palette: { surface: "oklch(0.300 0.054 50)", accent: "oklch(0.830 0.115 53)" },
     alt: "Мод на Java: обложка услуги с роботом из блоков",
     service: "/modpacks",
     listing: {
@@ -92,6 +100,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "turnkey-design",
     art: "turnkey-design.2b708285",
+    palette: { surface: "oklch(0.300 0.083 264)", accent: "oklch(0.830 0.115 262)" },
     alt: "Дизайн под ключ: обложка услуги с кистями из блоков",
     service: "/design",
     listing: {
@@ -103,6 +112,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "custom-bot",
     art: "custom-bot.63a8e631",
+    palette: { surface: "oklch(0.300 0.072 141)", accent: "oklch(0.830 0.110 150)" },
     alt: "Бот на заказ: обложка услуги с зелёным роботом из блоков",
     service: "/services",
     listing: {
@@ -114,6 +124,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "turnkey-forum",
     art: "turnkey-forum.59192e31",
+    palette: { surface: "oklch(0.300 0.072 136)", accent: "oklch(0.830 0.106 163)" },
     alt: "Форум под ключ: обложка услуги с зелёным монитором из блоков",
     service: "/websites",
     listing: {
@@ -125,6 +136,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "custom-landscape",
     art: "custom-landscape.9bd0a149",
+    palette: { surface: "oklch(0.300 0.071 138)", accent: "oklch(0.830 0.115 137)" },
     alt: "Ландшафт на заказ: обложка услуги с блоками земли и травы",
     service: "/maps",
     listing: {
@@ -136,6 +148,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "server-installation",
     art: "server-installation.1b0552ba",
+    palette: { surface: "oklch(0.300 0.085 323)", accent: "oklch(0.830 0.115 324)" },
     alt: "Установка сервера: обложка услуги с компьютером из блоков",
     service: "/server-setup",
     listing: {
@@ -147,6 +160,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "plugin-translation",
     art: "plugin-translation.fdfcadc3",
+    palette: { surface: "oklch(0.300 0.071 260)", accent: "oklch(0.830 0.115 260)" },
     alt: "Перевод плагина: обложка услуги с вывеской Translate",
     service: "/plugins",
     listing: {
@@ -158,6 +172,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "vds-vps-guide",
     art: "vds-vps-guide.848b86dd",
+    palette: { surface: "oklch(0.300 0.085 328)", accent: "oklch(0.830 0.115 325)" },
     alt: "Инструкция VDS и VPS: обложка с планшетом из блоков",
     service: "/server-setup",
     listing: {
@@ -169,6 +184,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "copywriting",
     art: "copywriting.6432fc7d",
+    palette: { surface: "oklch(0.300 0.085 325)", accent: "oklch(0.830 0.115 328)" },
     alt: "Копирайтинг для вас: обложка услуги с клавиатурой из блоков",
     service: "/services",
     listing: {
@@ -180,6 +196,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "targeted-advertising",
     art: "targeted-advertising.19731f23",
+    palette: { surface: "oklch(0.300 0.074 12)", accent: "oklch(0.830 0.115 14)" },
     alt: "Таргет, реклама: обложка услуги с доской объявлений из блоков",
     service: "/services",
     listing: {
@@ -191,6 +208,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "bestkassa",
     art: "bestkassa.653b2dcf",
+    palette: { surface: "oklch(0.220 0.025 59)", accent: "oklch(0.830 0.056 62)" },
     alt: "BestKassa, оплата доната в игре: обложка с кассовым аппаратом",
     service: "/plugins",
     listing: {
@@ -202,6 +220,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "bestairchest",
     art: "bestairchest.2ed6aaef",
+    palette: { surface: "oklch(0.220 0.033 64)", accent: "oklch(0.830 0.061 65)" },
     alt: "BestAirChest, мистики: обложка с сундуками Minecraft",
     service: "/plugins",
     listing: {
@@ -213,6 +232,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "bestalchemist",
     art: "bestalchemist.c36dd0c3",
+    palette: { surface: "oklch(0.220 0.036 59)", accent: "oklch(0.830 0.088 62)" },
     alt: "BestAlchemist, плагин на алхимика: обложка с колбой из блоков",
     service: "/plugins",
     listing: {
@@ -224,6 +244,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "bestgift",
     art: "bestgift.e5201180",
+    palette: { surface: "oklch(0.220 0.045 54)", accent: "oklch(0.830 0.106 37)" },
     alt: "BestGift, подарки: обложка с подарочной коробкой из блоков",
     service: "/plugins",
     listing: {
@@ -235,6 +256,7 @@ const FIRST: ShowcaseEntry[] = [
   {
     slug: "beststacker",
     art: "beststacker.9316438f",
+    palette: { surface: "oklch(0.220 0.031 61)", accent: "oklch(0.830 0.054 64)" },
     alt: "BestStacker, плагин на стакера: обложка с коробками из блоков",
     service: "/plugins",
     listing: {
@@ -249,12 +271,14 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "funtime-plugin-bundle-2b3c4d01",
     art: "funtime.2f43ef33",
+    palette: { surface: "oklch(0.300 0.071 271)", accent: "oklch(0.830 0.104 267)" },
     alt: "Сборка FunTime: логотип на фоне зимнего спавна",
     service: "/server-setup",
   },
   {
     slug: "premium-anarchy-v2",
     art: "premium-anarchy-v2.ebd049f8",
+    palette: { surface: "oklch(0.300 0.039 250)", accent: "oklch(0.830 0.091 276)" },
     alt: "Premium Anarchy V2 1.16.5: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -267,6 +291,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "v4-ultimate-anarchy",
     art: "v4-ultimate-anarchy.504d0f03",
+    palette: { surface: "oklch(0.292 0.060 294)", accent: "oklch(0.830 0.090 284)" },
     alt: "V4 Ultimate Anarchy 1.21.4: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -279,6 +304,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "vanilla-plus-v2",
     art: "vanilla-plus-v2.0f524888",
+    palette: { surface: "oklch(0.300 0.043 53)", accent: "oklch(0.830 0.115 125)" },
     alt: "Vanilla+ V2, выживание 1.21.11: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -291,6 +317,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "vanilla-plus",
     art: "vanilla-plus.4a8b45c7",
+    palette: { surface: "oklch(0.300 0.041 53)", accent: "oklch(0.830 0.115 126)" },
     alt: "Vanilla+, выживание 1.21.4: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -303,6 +330,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "oneblock",
     art: "oneblock.11242e2b",
+    palette: { surface: "oklch(0.300 0.067 141)", accent: "oklch(0.830 0.074 245)" },
     alt: "OneBlock 1.20.1: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -315,6 +343,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "anarchy-tntland-1-12-2",
     art: "anarchy-tntland-1-12-2.dd60fc48",
+    palette: { surface: "oklch(0.220 0.029 138)", accent: "oklch(0.830 0.064 246)" },
     alt: "Anarchy TNTLand 1.12.2: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -327,6 +356,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "anarchy-tntland-1-16-5",
     art: "anarchy-tntland-1-16-5.68a33679",
+    palette: { surface: "oklch(0.225 0.045 248)", accent: "oklch(0.830 0.059 248)" },
     alt: "Anarchy TNTLand 1.16.5: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -339,6 +369,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "blazeanarchy",
     art: "blazeanarchy.280249fe",
+    palette: { surface: "oklch(0.220 0.029 238)", accent: "oklch(0.830 0.065 197)" },
     alt: "BlazeAnarchy 1.19.4: логотип сборки NCEA",
     service: "/server-setup",
     listing: {
@@ -351,6 +382,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "proxy-default",
     art: "proxy-default.f41abd6d",
+    palette: { surface: "oklch(0.220 0.036 260)", accent: "oklch(0.830 0.071 208)" },
     alt: "Proxy Default, защити свой сервер: логотип NCEA",
     service: "/server-setup",
     listing: {
@@ -362,6 +394,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "proxy-auth",
     art: "proxy-auth.7cd3a408",
+    palette: { surface: "oklch(0.220 0.034 260)", accent: "oklch(0.830 0.073 211)" },
     alt: "Proxy Auth, защита и авторизация: логотип NCEA",
     service: "/server-setup",
     listing: {
@@ -373,6 +406,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "proxy-auth-2fa",
     art: "proxy-auth-2fa.06e632fb",
+    palette: { surface: "oklch(0.220 0.035 260)", accent: "oklch(0.830 0.070 207)" },
     alt: "Proxy Auth 2FA, максимальная защита: логотип NCEA",
     service: "/server-setup",
     listing: {
@@ -384,6 +418,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "ncea-cutter",
     art: "ncea-cutter.2a34da8e",
+    palette: { surface: "oklch(0.300 0.069 136)", accent: "oklch(0.830 0.115 142)" },
     alt: "NCEA Cutter, будь самым богатым лесорубом: логотип на фоне леса",
     service: "/plugins",
     listing: {
@@ -395,6 +430,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "ncea-casino",
     art: "ncea-casino.d59b5095",
+    palette: { surface: "oklch(0.300 0.070 56)", accent: "oklch(0.830 0.115 62)" },
     alt: "NCEA Casino, казино как из FunTime: логотип NCEA",
     service: "/plugins",
     listing: {
@@ -406,6 +442,7 @@ const SECOND: ShowcaseEntry[] = [
   {
     slug: "ncea-stpvp",
     art: "ncea-stpvp.ed82b13c",
+    palette: { surface: "oklch(0.300 0.085 27)", accent: "oklch(0.830 0.115 27)" },
     alt: "NCEA StPvP, найди себе достойного противника: логотип NCEA",
     service: "/plugins",
     listing: {

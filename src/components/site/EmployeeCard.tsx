@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Clock, Copy, Github, MessageCircle, Send } from "lucide-react";
+import { Check, Clock, Copy, Github, Send } from "lucide-react";
 import type { Employee } from "@/lib/employees";
 
 type EmployeeCardProps = {
   employee: Employee;
-  index: number;
 };
 
 const LEVEL_CLASS: Record<Employee["level"], string> = {
@@ -35,7 +34,7 @@ async function copyToClipboard(value: string) {
   if (!copied) throw new Error("Clipboard copy failed");
 }
 
-export function EmployeeCard({ employee, index }: EmployeeCardProps) {
+export function EmployeeCard({ employee }: EmployeeCardProps) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -71,13 +70,6 @@ export function EmployeeCard({ employee, index }: EmployeeCardProps) {
 
   return (
     <article className="employee-card">
-      <div className="employee-card__topline">
-        <span className={`employee-level ${LEVEL_CLASS[employee.level]}`}>{employee.level}</span>
-        <span className="employee-card__index" aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-
       {employee.image_url ? (
         <div className={`employee-card__media${imageFailed ? " is-failed" : ""}`}>
           {imageFailed ? (
@@ -95,63 +87,38 @@ export function EmployeeCard({ employee, index }: EmployeeCardProps) {
 
       <div className="employee-card__identity">
         <h2>{employee.name}</h2>
+        <span className={`employee-level ${LEVEL_CLASS[employee.level]}`}>{employee.level}</span>
         {employee.username ? <small>@{employee.username.replace(/^@/, "")}</small> : null}
         <p>{employee.role}</p>
       </div>
 
       {employee.bio ? <p className="employee-card__bio">{employee.bio}</p> : null}
 
-      <div className="employee-timezone">
-        <Clock aria-hidden="true" />
-        <span>{employee.timezone ?? "Часовой пояс не указан"}</span>
-      </div>
+      {employee.timezone ? (
+        <p className="employee-timezone">
+          <Clock aria-hidden="true" />
+          {employee.timezone}
+        </p>
+      ) : null}
 
-      <div className="employee-actions" aria-label={`Контакты: ${employee.name}`}>
+      <div className="employee-actions" role="group" aria-label={`Контакты: ${employee.name}`}>
         {telegramHref ? (
           <a className="employee-action" href={telegramHref} target="_blank" rel="noreferrer">
-            <span className="employee-action__icon">
-              <Send aria-hidden="true" />
-            </span>
-            <span className="employee-action__copy">
-              <strong>Telegram</strong>
-              <small>Перейти</small>
-            </span>
-            <ArrowUpRight className="employee-action__arrow" aria-hidden="true" />
+            <Send aria-hidden="true" />
+            Telegram
           </a>
-        ) : (
-          <button className="employee-action is-disabled" type="button" disabled>
-            <span className="employee-action__icon">
-              <Send aria-hidden="true" />
-            </span>
-            <span className="employee-action__copy">
-              <strong>Telegram</strong>
-              <small>Не указан</small>
+        ) : null}
+        {employee.discord ? (
+          <button className="employee-action" type="button" onClick={handleDiscordCopy}>
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            <span aria-live="polite">
+              Discord{" "}
+              <span className="employee-action__state">
+                {copied ? "Скопировано ✓" : copyFailed ? "Не удалось скопировать" : "Скопировать"}
+              </span>
             </span>
           </button>
-        )}
-
-        <button
-          className={`employee-action${employee.discord ? "" : " is-disabled"}`}
-          type="button"
-          onClick={handleDiscordCopy}
-          disabled={!employee.discord}
-        >
-          <span className="employee-action__icon">
-            <MessageCircle aria-hidden="true" />
-          </span>
-          <span className="employee-action__copy" aria-live="polite">
-            <strong>Discord</strong>
-            <small>
-              {copied ? "Скопировано ✓" : copyFailed ? "Не удалось скопировать" : "Скопировать"}
-            </small>
-          </span>
-          {copied ? (
-            <Check className="employee-action__arrow is-copied" aria-hidden="true" />
-          ) : (
-            <Copy className="employee-action__arrow" aria-hidden="true" />
-          )}
-        </button>
-
+        ) : null}
         {employee.github_url ? (
           <a
             className="employee-action"
@@ -159,26 +126,10 @@ export function EmployeeCard({ employee, index }: EmployeeCardProps) {
             target="_blank"
             rel="noreferrer"
           >
-            <span className="employee-action__icon">
-              <Github aria-hidden="true" />
-            </span>
-            <span className="employee-action__copy">
-              <strong>GitHub</strong>
-              <small>Перейти</small>
-            </span>
-            <ArrowUpRight className="employee-action__arrow" aria-hidden="true" />
+            <Github aria-hidden="true" />
+            GitHub
           </a>
-        ) : (
-          <button className="employee-action is-disabled" type="button" disabled>
-            <span className="employee-action__icon">
-              <Github aria-hidden="true" />
-            </span>
-            <span className="employee-action__copy">
-              <strong>GitHub</strong>
-              <small>Не указан</small>
-            </span>
-          </button>
-        )}
+        ) : null}
       </div>
     </article>
   );

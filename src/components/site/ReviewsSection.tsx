@@ -1,12 +1,4 @@
-import { motion } from "motion/react";
 import { Star } from "lucide-react";
-import {
-  WORKERS_MOTION_VIEWPORT,
-  workersDirectionalReveal,
-  workersHeadingReveal,
-  workersItemReveal,
-  workersStaggerContainer,
-} from "@/lib/motion";
 
 const REVIEWS = [
   {
@@ -60,69 +52,34 @@ function FiveStars() {
 export function ReviewsSection() {
   return (
     <section className="ref-reviews" id="reviews" aria-labelledby="reviews-title">
-      <motion.div
-        className="ref-reviews-showcase"
-        variants={workersStaggerContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={WORKERS_MOTION_VIEWPORT}
-      >
-        <motion.header className="ref-reviews-intro" variants={workersHeadingReveal}>
-          <p>CLIENT REVIEWS / NCEA</p>
+      <div className="ref-reviews-showcase">
+        <header className="ref-reviews-intro">
           <h2 id="reviews-title">Отзывы нашей студии</h2>
-          <span>Что говорят клиенты после работы с NCEA.</span>
-          <div className="ref-reviews-count" aria-label="Девять отзывов клиентов">
-            <strong>9</strong>
-            <small>
-              реальных
-              <br />
-              отзывов
-            </small>
-          </div>
-        </motion.header>
+          <p>Что говорят клиенты после работы с NCEA</p>
+        </header>
+        <img
+          className="ref-reviews-art"
+          src="/images/reviews/minecraft-client-reviews.webp"
+          alt="Minecraft-персонаж NCEA рядом с ящиками и инструментами"
+          width={1126}
+          height={580}
+          loading="lazy"
+        />
+      </div>
 
-        <motion.figure className="ref-reviews-art" variants={workersDirectionalReveal("right")}>
-          <span className="ref-reviews-art-grid" aria-hidden="true" />
-          <img
-            src="/images/reviews/minecraft-client-reviews.webp"
-            alt="Minecraft-персонаж NCEA рядом с ящиками и инструментами"
-            width={1126}
-            height={580}
-            loading="lazy"
-          />
-        </motion.figure>
-      </motion.div>
-
-      <motion.div
-        className="ref-review-grid"
-        variants={workersStaggerContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={WORKERS_MOTION_VIEWPORT}
-      >
+      <div className="ref-review-grid">
         {REVIEWS.map((review, index) => (
-          <motion.div
-            className="ref-review-card-motion"
-            variants={workersItemReveal}
-            key={`${review.nick}-${index}`}
-          >
-            <article className="ref-review-card">
-              <header>
-                <span className="ref-review-index">{String(index + 1).padStart(2, "0")}</span>
-                <FiveStars />
-              </header>
+          <article className="ref-review-card" key={`${review.nick}-${index}`}>
+            <header>
               <h3>{review.nick}</h3>
-              <blockquote>
-                <p>{review.text}</p>
-              </blockquote>
-              <footer>
-                <span aria-hidden="true" />
-                NCEA / CLIENT REVIEW
-              </footer>
-            </article>
-          </motion.div>
+              <FiveStars />
+            </header>
+            <blockquote>
+              <p>{review.text}</p>
+            </blockquote>
+          </article>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -6534,3 +6534,26 @@ video {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+
+/* Первый экран главной: те же значения, что в src/lib/motion.ts, но без ожидания скрипта. */
+@keyframes home-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-rise)) scale(var(--hero-scale, 1));
+  }
+}
+#home.ref-hero h1 {
+  --hero-rise: 24px;
+  animation: home-hero-reveal 760ms cubic-bezier(0.16, 1, 0.3, 1) 200ms backwards;
+}
+#home .ref-hero-copy {
+  --hero-rise: 40px;
+  --hero-scale: 0.95;
+  animation: home-hero-reveal 840ms cubic-bezier(0.16, 1, 0.3, 1) 320ms backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home.ref-hero h1,
+  #home .ref-hero-copy {
+    animation: none;
+  }
+}

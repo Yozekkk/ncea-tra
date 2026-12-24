@@ -121,22 +121,16 @@ function HomePage() {
     <div className="ref-site">
       <SiteHeader />
       <main>
-        <motion.section
-          className="ref-hero"
-          id="home"
-          variants={workersStaggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.h1 variants={workersHeadingReveal}>NCEA</motion.h1>
-          <motion.p className="ref-hero-copy" variants={workersItemReveal}>
+        <section className="ref-hero" id="home">
+          <h1>NCEA</h1>
+          <p className="ref-hero-copy">
             Разработка, оформление и поддержка Minecraft-проектов.
             <br />
             Плагины, сборки, сайты, дизайн и серверные решения.
             <br />
             Для владельцев проектов, команд и сообществ.
-          </motion.p>
-        </motion.section>
+          </p>
+        </section>
 
         <motion.section
           className="ref-promos"

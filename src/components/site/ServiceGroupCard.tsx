@@ -1,12 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { InteractiveItem } from "@/features/interactive/InteractiveItem";
+import type { SceneId } from "@/features/interactive/scenes";
+import { scenePreview, scenePreviewSet } from "@/lib/service-art";
 import type { Service } from "@/lib/services";
 
 type ServiceGroupCardProps = {
   title: string;
   description: string;
   services: readonly Service[];
-  art: string;
+  scene: SceneId;
   ctaTitle: string;
   ctaCopy: string;
 };
@@ -17,14 +20,23 @@ export function ServiceGroupCard({
   title,
   description,
   services,
-  art,
+  scene,
   ctaTitle,
   ctaCopy,
 }: ServiceGroupCardProps) {
   return (
     <section className="services-group" aria-label={title}>
       <div className="services-group-intro">
-        <img src={art} alt="" width={300} height={300} />
+        <InteractiveItem scene={scene} name={title} className="services-group-item">
+          <img
+            src={scenePreview(scene)}
+            srcSet={scenePreviewSet(scene)}
+            sizes="112px"
+            alt=""
+            width={480}
+            height={480}
+          />
+        </InteractiveItem>
         <h2>{title}</h2>
         <p>{description}</p>
         <p className="services-group-cta">

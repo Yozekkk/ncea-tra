@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Send } from "lucide-react";
 import { CommunityShell } from "@/features/community/CommunityShell";
-import { SERVICE_MAIN_ASSETS } from "@/lib/service-art";
+import { InteractiveItem } from "@/features/interactive/InteractiveItem";
+import { scenePreview, scenePreviewSet, SERVICE_BLOCKS } from "@/lib/service-art";
 import { SERVICES, getService } from "@/lib/services";
 
 const ORDER = "https://t.me/lisiy_bob",
@@ -12,6 +13,7 @@ export function ServicePage({ id }: { id: string }) {
     0,
     SERVICES.findIndex((s) => s.id === id),
   );
+  const block = SERVICE_BLOCKS[index % SERVICE_BLOCKS.length];
   const related = SERVICES.filter((s) => s.id !== id).slice(index % 5, (index % 5) + 3);
   const deliverables = service.steps.slice(0, 4).map((s) => s.title);
   return (
@@ -42,12 +44,16 @@ export function ServicePage({ id }: { id: string }) {
               </a>
             </div>
           </div>
-          <img
-            src={SERVICE_MAIN_ASSETS[index % SERVICE_MAIN_ASSETS.length]}
-            alt=""
-            width={300}
-            height={300}
-          />
+          <InteractiveItem scene={block} name={service.title} className="ref-service-item">
+            <img
+              src={scenePreview(block)}
+              srcSet={scenePreviewSet(block)}
+              sizes="(max-width: 520px) 160px, (max-width: 1100px) 230px, 340px"
+              alt=""
+              width={480}
+              height={480}
+            />
+          </InteractiveItem>
         </section>
         <section className="ref-service-details">
           <div>

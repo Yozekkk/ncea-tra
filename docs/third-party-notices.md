@@ -13,3 +13,17 @@ be sold, sublicensed, or redistributed themselves, alone or in a bundle.
 
 Source: https://github.com/DavidHDev/react-bits
 License: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
+
+## Three.js
+
+The interactive figures are rendered with Three.js, MIT License.
+
+Copyright © 2010-2026 three.js authors
+
+Source: https://github.com/mrdoob/three.js
+License: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+
+## Models
+
+The voxel models and their textures in `src/features/interactive/models` and
+`public/images/models` were made for NCEA. They contain no Minecraft files.

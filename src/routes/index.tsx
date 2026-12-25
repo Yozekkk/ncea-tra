@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
 import { ArrowUpRight, Gamepad2, Send } from "lucide-react";
 import { InteractiveGridBackground } from "@/components/site/InteractiveGridBackground";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { TikTokMark, TikTokSection, TIKTOK_CHANNELS } from "@/components/site/TikTokSection";
-import { SERVICE_ART } from "@/lib/service-art";
+import { HeroFigure } from "@/features/interactive/HeroFigure";
+import { InteractiveItem } from "@/features/interactive/InteractiveItem";
+import { scenePreview, scenePreviewSet, SERVICE_SCENES } from "@/lib/service-art";
 import { ORGANIZATION, pageHead, SITE_URL } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 
@@ -42,51 +43,12 @@ const featured = ["plugins", "modpacks", "server-setup", "websites", "design", "
   .map((id) => SERVICES.find((service) => service.id === id))
   .filter(Boolean) as typeof SERVICES;
 
-const ART: Record<string, keyof typeof SERVICE_ART> = {
-  plugins: "plugins",
-  modpacks: "modpacks",
-  "server-setup": "server",
-  websites: "websites",
-  design: "design",
-  events: "events",
-};
-
 const STATS = [
   ["7+", "специалистов"],
   ["12", "направлений"],
   ["50+", "выполненных задач"],
   ["7/7", "связь с командой"],
 ] as const;
-
-/**
- * Постройка из блоков, по одному на каждое направление с главной.
- * Координаты в клетках: x вправо-вниз, y влево-вниз, z вверх. Порядок задаёт перекрытие.
- */
-const HERO_BLOCKS = [
-  { block: SERVICE_ART.server[0].src, x: 0, y: 1, z: 0 },
-  { block: SERVICE_ART.websites[0].src, x: 1, y: 0, z: 0 },
-  { block: SERVICE_ART.events[0].src, x: 0, y: 0, z: 1 },
-  { block: SERVICE_ART.plugins[0].src, x: 1, y: 1, z: 0 },
-  { block: SERVICE_ART.design[0].src, x: 0, y: 1, z: 1 },
-  { block: SERVICE_ART.modpacks[0].src, x: 2, y: 0, z: 0 },
-] as const;
-
-function HeroBuild() {
-  return (
-    <div className="hero-build" aria-hidden="true">
-      {HERO_BLOCKS.map(({ block, x, y, z }) => (
-        <img
-          key={block}
-          src={block}
-          alt=""
-          width={300}
-          height={300}
-          style={{ "--x": x - y, "--y": x + y, "--z": z } as CSSProperties}
-        />
-      ))}
-    </div>
-  );
-}
 
 function HomePage() {
   return (
@@ -110,11 +72,22 @@ function HomePage() {
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <Link className="community-button-secondary" to="/services">
-                Все 12 услуг
+                Все {SERVICES.length} услуг
               </Link>
             </div>
           </div>
-          <HeroBuild />
+          <HeroFigure>
+            <img
+              src="/images/models/hero-560.webp"
+              srcSet="/images/models/hero-560.webp 560w, /images/models/hero-760.webp 760w, /images/models/hero-1120.webp 1120w"
+              sizes="(max-width: 820px) min(100vw - 32px, 380px), 560px"
+              alt=""
+              width={1120}
+              height={1020}
+              fetchPriority="high"
+              draggable={false}
+            />
+          </HeroFigure>
         </section>
 
         <dl className="ref-stats">
@@ -166,19 +139,23 @@ function HomePage() {
                     </a>
                   </div>
                 </div>
-                <span className="ref-voxel-stage" aria-hidden="true">
-                  {SERVICE_ART[ART[service.id]].map((asset) => (
-                    <img
-                      className={`ref-voxel ref-voxel--${asset.role}`}
-                      src={asset.src}
-                      alt=""
-                      width={300}
-                      height={300}
-                      loading="lazy"
-                      key={asset.src}
-                    />
-                  ))}
-                </span>
+                <InteractiveItem
+                  scene={SERVICE_SCENES[service.id as keyof typeof SERVICE_SCENES]}
+                  name={service.title}
+                  className="ref-voxel-stage"
+                >
+                  <img
+                    src={scenePreview(SERVICE_SCENES[service.id as keyof typeof SERVICE_SCENES])}
+                    srcSet={scenePreviewSet(
+                      SERVICE_SCENES[service.id as keyof typeof SERVICE_SCENES],
+                    )}
+                    sizes="(max-width: 820px) 144px, 248px"
+                    alt=""
+                    width={480}
+                    height={480}
+                    loading="lazy"
+                  />
+                </InteractiveItem>
               </article>
             ))}
           </div>

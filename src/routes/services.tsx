@@ -2,32 +2,32 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { ServiceGroupCard } from "@/components/site/ServiceGroupCard";
 import { CommunityHero, CommunityShell } from "@/features/community/CommunityShell";
-import { SERVICE_ART } from "@/lib/service-art";
+import type { SceneId } from "@/features/interactive/scenes";
 import { breadcrumbs, pageHead } from "@/lib/seo";
 import { GROUPS, SERVICES, type ServiceGroup } from "@/lib/services";
 
 const GROUP_PRESENTATIONS: Record<
   ServiceGroup,
-  { description: string; art: string; ctaTitle: string; ctaCopy: string }
+  { description: string; scene: SceneId; ctaTitle: string; ctaCopy: string }
 > = {
   mc: {
     description:
       "Серверная инженерия, игровые механики и техническая основа проекта: от идеи до стабильного запуска.",
-    art: SERVICE_ART.plugins[0].src,
+    scene: "block-tech",
     ctaTitle: "Нужна своя механика?",
     ctaCopy: "Опишите задачу, предложим технический формат.",
   },
   content: {
     description:
       "Создаём визуальный язык и игровой контент, которые помогают Minecraft-проекту запомниться.",
-    art: SERVICE_ART.design[0].src,
+    scene: "block-enchanting",
     ctaTitle: "Нужен цельный образ?",
     ctaCopy: "Соберём задачу в понятное творческое направление.",
   },
   other: {
     description:
       "Ивенты, сайты и сопровождение: всё, что соединяет проект с аудиторией и поддерживает его рост.",
-    art: SERVICE_ART.events[0].src,
+    scene: "block-log",
     ctaTitle: "Задача вне списка?",
     ctaCopy: "Расскажите о ней напрямую менеджеру NCEA.",
   },

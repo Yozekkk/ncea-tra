@@ -1,3 +1,4 @@
+import { InteractiveItem } from "@/features/interactive/InteractiveItem";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -64,7 +65,9 @@ function NotFoundComponent() {
             </Link>
           </div>
         </div>
-        <img src="/images/voxel/minecraft-compass.png" alt="" width={160} height={160} />
+        <InteractiveItem scene="compass" name="Компас" className="status-item">
+          <img src="/images/models/compass-480.webp" alt="" width={480} height={480} />
+        </InteractiveItem>
       </section>
     </CommunityShell>
   );

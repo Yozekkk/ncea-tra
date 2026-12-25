@@ -80,7 +80,8 @@ export function SiteFooter() {
           <a href="https://faithfulpack.net/" target="_blank" rel="noreferrer">
             Faithful Resource Pack
           </a>
-          , <a href="/licenses/classic-faithful-64x.txt">лицензия</a>.
+          , <a href="/licenses/classic-faithful-64x.txt">лицензия</a>. NCEA не связана с командой
+          Faithful и не одобрена ею.
         </p>
       </div>
     </footer>

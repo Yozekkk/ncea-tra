@@ -30,11 +30,13 @@ import {
 } from "./figure";
 import {
   attachTurn,
+  expects3D,
   giveUp3D,
   pastThreshold,
   releasedOutside,
   savesData,
   supports3D,
+  whenActive,
   whenIdle,
 } from "./gestures";
 import { PITCH_PER_PIXEL, YAW_PER_PIXEL } from "./scenes";
@@ -72,6 +74,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
   const loading = useRef<Promise<HeroStage | null> | null>(null);
   const alive = useRef(true);
   const pending = useRef({ yaw: 0, pitch: 0 });
+  const stopGlide = useRef(() => undefined as void);
 
   const [status, setStatus] = useState<Status>("waiting");
   const [live, setLive] = useState(false);
@@ -93,6 +96,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
   const prepare = useCallback(() => {
     loading.current ??= (async () => {
       try {
+        if (!supports3D()) throw new Error("WebGL is unavailable");
         const { HeroStage: Builder } = await import("./builder");
         if (!alive.current || !mountRef.current) return null;
         const created = await Builder.create(mountRef.current);
@@ -101,6 +105,8 @@ export function HeroFigure({ children }: { children: ReactNode }) {
           return null;
         }
         created.onLost = () => {
+          // Иначе выбег тут же попросит новую сцену, пока контекст ещё не вернулся.
+          stopGlide.current();
           stage.current?.dispose();
           stage.current = null;
           loading.current = null;
@@ -130,7 +136,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     alive.current = true;
-    if (!supports3D()) {
+    if (!expects3D()) {
       setStatus("failed");
       return;
     }
@@ -142,14 +148,13 @@ export function HeroFigure({ children }: { children: ReactNode }) {
       void prepare().then((ready) => ready && setLive(true));
     }
     let cancel = () => undefined as void;
-    const schedule = () => {
-      if (!savesData()) cancel = whenIdle(() => void prepare());
-    };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
+    // Собственную фигуру нужно показать сразу, исходная до первого действия остаётся картинкой.
+    if (!saved && !savesData())
+      cancel = whenActive(() => {
+        cancel = whenIdle(() => void prepare());
+      });
     return () => {
       alive.current = false;
-      window.removeEventListener("load", schedule);
       cancel();
       stage.current?.dispose();
       stage.current = null;
@@ -175,6 +180,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
   );
 
   const resetView = () => {
+    stopGlide.current();
     const current = stage.current;
     if (current) current.turnBy(-45 - current.yaw, 30 - current.pitch);
     pending.current = { yaw: 0, pitch: 0 };
@@ -262,7 +268,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
     if (!host || status === "failed") return;
     const abort = new AbortController();
     if (!building) {
-      attachTurn(
+      stopGlide.current = attachTurn(
         host,
         {
           onIntent: () => void prepare(),
@@ -386,6 +392,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
     if (!building || (arrow && event.shiftKey)) {
       if (!arrow) return;
       event.preventDefault();
+      stopGlide.current();
       return turn(arrow[0] * KEYBOARD_YAW, -arrow[1] * KEYBOARD_PITCH);
     }
     const level = event.key === "PageUp" ? 1 : event.key === "PageDown" ? -1 : 0;
@@ -464,6 +471,7 @@ export function HeroFigure({ children }: { children: ReactNode }) {
     setMessage("Действие отменено");
   };
   const open = async () => {
+    stopGlide.current();
     setOpening(true);
     const ready = await prepare();
     if (!alive.current) return;
@@ -589,23 +597,30 @@ export function HeroFigure({ children }: { children: ReactNode }) {
         </div>
       ) : (
         <div className="hero-view-actions" data-hidden={!available || undefined}>
-          <button
-            type="button"
-            ref={startButton}
-            className="hero-build-button"
-            disabled={!available}
-            aria-busy={opening}
-            onClick={() => void open()}
-          >
-            <Hammer aria-hidden="true" />
-            {opening ? "Загружаем блоки" : "Собрать свою"}
-          </button>
-          {turned && available ? (
-            <button type="button" className="hero-build-button" onClick={resetView}>
-              <RotateCcw aria-hidden="true" />
-              Вернуть ракурс
+          <div className="hero-view-group">
+            <button
+              type="button"
+              ref={startButton}
+              className="hero-build-button"
+              disabled={!available}
+              aria-busy={opening}
+              onClick={() => void open()}
+            >
+              <Hammer aria-hidden="true" />
+              {opening ? "Загружаем блоки" : "Собрать свою"}
             </button>
-          ) : null}
+            {turned && available ? (
+              <button
+                type="button"
+                className="hero-reset-button"
+                aria-label="Вернуть ракурс"
+                title="Вернуть ракурс"
+                onClick={resetView}
+              >
+                <RotateCcw aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
         </div>
       )}
       <p className="hero-status" role="status">

@@ -1,5 +1,4 @@
 import type { MarketplaceListing } from "../community/types";
-import type { SceneId } from "../interactive/scenes";
 import type { CardPalette } from "./palette";
 
 /**
@@ -34,8 +33,6 @@ interface ShowcaseEntry {
   slug: string;
   /** Имя файла в /images/marketplace без суффикса ширины; хеш меняется вместе с картинкой. */
   art: string;
-  /** Предмет на обложке, который можно вращать, и слои этой обложки без него. */
-  item?: { scene: SceneId; underlay: string; overlay?: string };
   /** Цвета карточки, посчитанные по этой обложке функцией `paletteFromPixels`. */
   palette: CardPalette;
   /** Надпись на обложке для alt-текста. */
@@ -52,24 +49,21 @@ interface ShowcaseEntry {
 const FIRST: ShowcaseEntry[] = [
   {
     slug: "plugin-development-1a2b3c03",
-    art: "plugin-development.19ec1ec4",
-    item: { scene: "robot", underlay: "plugin-development-back.f95495c6" },
+    art: "plugin-development.d0b60016",
     palette: { surface: "oklch(0.300 0.053 50)", accent: "oklch(0.830 0.115 54)" },
     alt: "Плагин на Java: обложка услуги с роботом из блоков",
     service: "/plugins",
   },
   {
     slug: "custom-spawn-build-1a2b3c06",
-    art: "custom-build.6c880bc5",
-    item: { scene: "buildorder", underlay: "custom-build-back.2e554d83" },
+    art: "custom-build.79f6c73a",
     palette: { surface: "oklch(0.300 0.056 50)", accent: "oklch(0.830 0.115 46)" },
     alt: "Постройка на заказ: обложка услуги с блочной постройкой",
     service: "/maps",
   },
   {
     slug: "turnkey-server-bundle",
-    art: "turnkey-server-bundle.b07cb8ca",
-    item: { scene: "backpack", underlay: "turnkey-server-bundle-back.f1303604" },
+    art: "turnkey-server-bundle.2629d2c0",
     palette: { surface: "oklch(0.300 0.084 265)", accent: "oklch(0.830 0.115 267)" },
     alt: "Сборка под ключ: обложка услуги с рюкзаком из блоков",
     service: "/server-setup",
@@ -81,8 +75,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "turnkey-website",
-    art: "turnkey-website.ab782c21",
-    item: { scene: "website", underlay: "turnkey-website-back.7741ee72" },
+    art: "turnkey-website.9b854b91",
     palette: { surface: "oklch(0.300 0.065 48)", accent: "oklch(0.830 0.115 48)" },
     alt: "Сайт под ключ: обложка услуги с монитором из блоков",
     service: "/websites",
@@ -94,8 +87,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "mod-development",
-    art: "mod-development.e6c9e560",
-    item: { scene: "robot", underlay: "mod-development-back.0cd47913" },
+    art: "mod-development.b34e1881",
     palette: { surface: "oklch(0.300 0.054 50)", accent: "oklch(0.830 0.115 53)" },
     alt: "Мод на Java: обложка услуги с роботом из блоков",
     service: "/modpacks",
@@ -107,8 +99,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "turnkey-design",
-    art: "turnkey-design.ba3998fe",
-    item: { scene: "brushes", underlay: "turnkey-design-back.66a2904d" },
+    art: "turnkey-design.2b708285",
     palette: { surface: "oklch(0.300 0.083 264)", accent: "oklch(0.830 0.115 262)" },
     alt: "Дизайн под ключ: обложка услуги с кистями из блоков",
     service: "/design",
@@ -120,8 +111,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "custom-bot",
-    art: "custom-bot.158fe321",
-    item: { scene: "bot", underlay: "custom-bot-back.e7d4ff05" },
+    art: "custom-bot.63a8e631",
     palette: { surface: "oklch(0.300 0.072 141)", accent: "oklch(0.830 0.110 150)" },
     alt: "Бот на заказ: обложка услуги с зелёным роботом из блоков",
     service: "/services",
@@ -133,8 +123,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "turnkey-forum",
-    art: "turnkey-forum.6c26aee8",
-    item: { scene: "forum", underlay: "turnkey-forum-back.71d883c5" },
+    art: "turnkey-forum.59192e31",
     palette: { surface: "oklch(0.300 0.072 136)", accent: "oklch(0.830 0.106 163)" },
     alt: "Форум под ключ: обложка услуги с зелёным монитором из блоков",
     service: "/websites",
@@ -146,8 +135,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "custom-landscape",
-    art: "custom-landscape.2561c675",
-    item: { scene: "landscape", underlay: "custom-landscape-back.a80ede02" },
+    art: "custom-landscape.9bd0a149",
     palette: { surface: "oklch(0.300 0.071 138)", accent: "oklch(0.830 0.115 137)" },
     alt: "Ландшафт на заказ: обложка услуги с блоками земли и травы",
     service: "/maps",
@@ -159,8 +147,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "server-installation",
-    art: "server-installation.0ef4dafb",
-    item: { scene: "server", underlay: "server-installation-back.65c353ec" },
+    art: "server-installation.1b0552ba",
     palette: { surface: "oklch(0.300 0.085 323)", accent: "oklch(0.830 0.115 324)" },
     alt: "Установка сервера: обложка услуги с компьютером из блоков",
     service: "/server-setup",
@@ -172,8 +159,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "plugin-translation",
-    art: "plugin-translation.015f2c16",
-    item: { scene: "translate", underlay: "plugin-translation-back.04356c4e" },
+    art: "plugin-translation.fdfcadc3",
     palette: { surface: "oklch(0.300 0.071 260)", accent: "oklch(0.830 0.115 260)" },
     alt: "Перевод плагина: обложка услуги с вывеской Translate",
     service: "/plugins",
@@ -185,8 +171,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "vds-vps-guide",
-    art: "vds-vps-guide.57ba5ede",
-    item: { scene: "phone", underlay: "vds-vps-guide-back.ccc59016" },
+    art: "vds-vps-guide.848b86dd",
     palette: { surface: "oklch(0.300 0.085 328)", accent: "oklch(0.830 0.115 325)" },
     alt: "Инструкция VDS и VPS: обложка с планшетом из блоков",
     service: "/server-setup",
@@ -198,8 +183,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "copywriting",
-    art: "copywriting.b37bd186",
-    item: { scene: "keyboard", underlay: "copywriting-back.a9828f99" },
+    art: "copywriting.6432fc7d",
     palette: { surface: "oklch(0.300 0.085 325)", accent: "oklch(0.830 0.115 328)" },
     alt: "Копирайтинг для вас: обложка услуги с клавиатурой из блоков",
     service: "/services",
@@ -211,8 +195,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "targeted-advertising",
-    art: "targeted-advertising.b264498b",
-    item: { scene: "board", underlay: "targeted-advertising-back.547b1943" },
+    art: "targeted-advertising.19731f23",
     palette: { surface: "oklch(0.300 0.074 12)", accent: "oklch(0.830 0.115 14)" },
     alt: "Таргет, реклама: обложка услуги с доской объявлений из блоков",
     service: "/services",
@@ -224,12 +207,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "bestkassa",
-    art: "bestkassa.9ec1e505",
-    item: {
-      scene: "kassa",
-      underlay: "bestkassa-back.e3e3e2a4",
-      overlay: "bestkassa-text.f697598b",
-    },
+    art: "bestkassa.653b2dcf",
     palette: { surface: "oklch(0.220 0.025 59)", accent: "oklch(0.830 0.056 62)" },
     alt: "BestKassa, оплата доната в игре: обложка с кассовым аппаратом",
     service: "/plugins",
@@ -241,12 +219,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "bestairchest",
-    art: "bestairchest.03151384",
-    item: {
-      scene: "airchest",
-      underlay: "bestairchest-back.044a4300",
-      overlay: "bestairchest-text.5ce31aff",
-    },
+    art: "bestairchest.2ed6aaef",
     palette: { surface: "oklch(0.220 0.033 64)", accent: "oklch(0.830 0.061 65)" },
     alt: "BestAirChest, мистики: обложка с сундуками Minecraft",
     service: "/plugins",
@@ -258,12 +231,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "bestalchemist",
-    art: "bestalchemist.794df26f",
-    item: {
-      scene: "alchemist",
-      underlay: "bestalchemist-back.3ec2a9fc",
-      overlay: "bestalchemist-text.21d039fe",
-    },
+    art: "bestalchemist.c36dd0c3",
     palette: { surface: "oklch(0.220 0.036 59)", accent: "oklch(0.830 0.088 62)" },
     alt: "BestAlchemist, плагин на алхимика: обложка с колбой из блоков",
     service: "/plugins",
@@ -275,8 +243,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "bestgift",
-    art: "bestgift.daef5092",
-    item: { scene: "gift", underlay: "bestgift-back.ef9aab0a", overlay: "bestgift-text.a346b0a6" },
+    art: "bestgift.e5201180",
     palette: { surface: "oklch(0.220 0.045 54)", accent: "oklch(0.830 0.106 37)" },
     alt: "BestGift, подарки: обложка с подарочной коробкой из блоков",
     service: "/plugins",
@@ -288,12 +255,7 @@ const FIRST: ShowcaseEntry[] = [
   },
   {
     slug: "beststacker",
-    art: "beststacker.2b7db7ad",
-    item: {
-      scene: "stacker",
-      underlay: "beststacker-back.2aca9fb1",
-      overlay: "beststacker-text.41a90ae8",
-    },
+    art: "beststacker.9316438f",
     palette: { surface: "oklch(0.220 0.031 61)", accent: "oklch(0.830 0.054 64)" },
     alt: "BestStacker, плагин на стакера: обложка с коробками из блоков",
     service: "/plugins",
@@ -510,21 +472,14 @@ export function getShowcase(slug: string | undefined) {
 
 const ART_WIDTHS = [360, 560, 960] as const;
 
-const imageSet = (path: string) => {
-  const url = (width: number) => `${path}-${width}.webp`;
+export function showcaseImage(art: string) {
+  const url = (width: number) => `/images/marketplace/${art}-${width}.webp`;
   return {
     src: url(560),
     large: url(960),
     srcSet: ART_WIDTHS.map((width) => `${url(width)} ${width}w`).join(", "),
   };
-};
-export const showcaseImage = (art: string) => imageSet(`/images/marketplace/${art}`);
-
-/** Фон обложки без предмета и надпись, которая лежит поверх предмета. */
-export const showcaseLayers = ({ underlay, overlay }: NonNullable<ShowcaseEntry["item"]>) => ({
-  underlay: imageSet(`/images/models/covers/${underlay}`),
-  overlay: overlay ? imageSet(`/images/models/covers/${overlay}`) : undefined,
-});
+}
 
 const PUBLISHED_AT = "2026-12-24T00:00:00.000Z";
 

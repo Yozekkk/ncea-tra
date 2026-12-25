@@ -7,8 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { on3DUnavailable, supports3D } from "./gestures";
-import { type CoverLayers, ItemController } from "./item-controller";
+import { expects3D, on3DUnavailable } from "./gestures";
+import { ItemController } from "./item-controller";
 import type { SceneId } from "./scenes";
 
 const KEY_TURNS: Record<string, [number, number]> = {
@@ -18,28 +18,22 @@ const KEY_TURNS: Record<string, [number, number]> = {
   ArrowDown: [0, 10],
 };
 
-export type InteractiveItemApi = {
+type InteractiveItemApi = {
   hostRef: RefObject<HTMLSpanElement | null>;
   controller: RefObject<ItemController | null>;
   enabled: boolean;
   turned: boolean;
 };
 
-/** Состояние предмета живёт рядом с карточкой, чтобы кнопку сброса можно было вынести из ссылки. */
-export function useInteractiveItem(
-  scene: SceneId | undefined,
-  cover?: CoverLayers,
-): InteractiveItemApi {
+function useInteractiveItem(scene: SceneId): InteractiveItemApi {
   const hostRef = useRef<HTMLSpanElement>(null);
   const controller = useRef<ItemController | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [turned, setTurned] = useState(false);
-  const layers = useRef(cover);
-  layers.current = cover;
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || !scene || !supports3D()) return;
-    const item = new ItemController(host, scene, layers.current, setTurned);
+    if (!host || !expects3D()) return;
+    const item = new ItemController(host, scene, setTurned);
     controller.current = item;
     setEnabled(true);
     const off = on3DUnavailable(() => setEnabled(false));
@@ -55,19 +49,11 @@ export function useInteractiveItem(
 }
 
 /** Видна при фокусе с клавиатуры и после поворота. Стрелки вращают, нажатие возвращает ракурс. */
-export function ItemControl({
-  item,
-  name,
-  className = "",
-}: {
-  item: InteractiveItemApi;
-  name: string;
-  className?: string;
-}) {
+function ItemControl({ item, name }: { item: InteractiveItemApi; name: string }) {
   if (!item.enabled) return null;
   const onKeyDown = (event: KeyboardEvent) => {
     const turn = KEY_TURNS[event.key];
-    if (turn) item.controller.current?.turnBy(...turn);
+    if (turn) item.controller.current?.nudge(...turn);
     else if (event.key === "Escape") item.controller.current?.reset();
     else return;
     event.preventDefault();
@@ -75,7 +61,7 @@ export function ItemControl({
   return (
     <button
       type="button"
-      className={`item3d-reset ${className}`}
+      className="item3d-reset"
       data-turned={item.turned || undefined}
       aria-label={`${name}: стрелки поворачивают предмет, нажатие возвращает исходный ракурс`}
       title="Вернуть ракурс"

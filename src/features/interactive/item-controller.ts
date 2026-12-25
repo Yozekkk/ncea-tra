@@ -5,6 +5,7 @@ import {
   prefersReducedMotion,
   savesData,
   supports3D,
+  whenActive,
   whenIdle,
   whenVisible,
 } from "./gestures";
@@ -12,23 +13,6 @@ import { clampPitch, PITCH_PER_PIXEL, SCENES, type SceneId, YAW_PER_PIXEL } from
 
 const RESET_MS = 240;
 const loadEngine = () => import("./engine");
-
-/** Слои обложки: фон без предмета и, если нужно, надпись поверх него. */
-export type CoverLayers = {
-  underlay: { src: string; srcSet: string };
-  overlay?: { src: string; srcSet: string };
-  sizes: string;
-};
-
-function layer({ src, srcSet }: { src: string; srcSet: string }, sizes: string) {
-  const image = new Image();
-  image.alt = "";
-  image.draggable = false;
-  image.sizes = sizes;
-  image.srcset = srcSet;
-  image.src = src;
-  return image;
-}
 
 /**
  * Оживляет одну картинку предмета. Пока её не трогают, на странице остаётся обычный `<img>`.
@@ -39,18 +23,17 @@ export class ItemController {
   private readonly cleanups: (() => void)[] = [];
   private readonly live = document.createElement("span");
   private readonly mount = document.createElement("span");
-  private layers: HTMLImageElement[] = [];
   private stage: ItemStage | null = null;
   private loading: Promise<void> | null = null;
   private wanted = false;
   private animation = 0;
+  private readonly stopGlide: () => void;
   private yaw: number;
   private pitch: number;
 
   constructor(
     private readonly host: HTMLElement,
     private readonly scene: SceneId,
-    private readonly cover: CoverLayers | undefined,
     private readonly onTurned: (turned: boolean) => void,
   ) {
     this.yaw = SCENES[scene].yaw;
@@ -60,7 +43,7 @@ export class ItemController {
     this.mount.className = "item3d-mount";
     this.live.append(this.mount);
     host.append(this.live);
-    attachTurn(
+    this.stopGlide = attachTurn(
       host,
       {
         onIntent: this.prepare,
@@ -72,7 +55,7 @@ export class ItemController {
     if (window.matchMedia("(hover: none)").matches && !savesData())
       this.cleanups.push(
         whenVisible(host, () => {
-          this.cleanups.push(whenIdle(this.prepare));
+          this.cleanups.push(whenActive(() => this.cleanups.push(whenIdle(this.prepare))));
         }),
       );
   }
@@ -86,25 +69,14 @@ export class ItemController {
   };
 
   private async load() {
-    if (this.cover) {
-      const { underlay, overlay, sizes } = this.cover;
-      this.layers = [layer(underlay, sizes)];
-      if (overlay) this.layers.push(layer(overlay, sizes));
-    }
-    const engine = loadEngine().catch((error) => {
+    const { ItemStage: Item } = await loadEngine().catch((error) => {
       giveUp3D();
       throw error;
     });
-    const [{ ItemStage: Item }] = await Promise.all([
-      engine,
-      ...this.layers.map((image) => image.decode()),
-    ]);
     const stage = await Item.create(this.mount, this.scene);
     if (this.abort.signal.aborted) return stage.dispose();
     stage.onLost = () => this.fallBack();
     this.stage = stage;
-    if (this.layers[0]) this.live.prepend(this.layers[0]);
-    if (this.layers[1]) this.live.append(this.layers[1]);
     if (this.wanted) this.show();
   }
 
@@ -118,6 +90,7 @@ export class ItemController {
 
   /** Возвращает исходную картинку и отпускает всё, что занимала сцена. */
   private rest() {
+    this.stopGlide();
     cancelAnimationFrame(this.animation);
     this.wanted = false;
     this.yaw = SCENES[this.scene].yaw;
@@ -126,14 +99,18 @@ export class ItemController {
     this.stage?.dispose();
     this.stage = null;
     this.loading = null;
-    this.layers.forEach((image) => image.remove());
-    this.layers = [];
     this.onTurned(false);
   }
 
   private fallBack() {
     this.rest();
   }
+
+  /** Поворот с клавиатуры: выбег после мыши не должен с ним складываться. */
+  nudge = (yaw: number, pitch: number) => {
+    this.stopGlide();
+    this.turnBy(yaw, pitch);
+  };
 
   turnBy = (yaw: number, pitch: number) => {
     if (!supports3D()) return;
@@ -145,6 +122,7 @@ export class ItemController {
   };
 
   reset = () => {
+    this.stopGlide();
     if (!this.stage || prefersReducedMotion()) return this.rest();
     const home = SCENES[this.scene];
     const from = { yaw: this.yaw, pitch: this.pitch };

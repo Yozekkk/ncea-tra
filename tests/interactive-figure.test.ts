@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   type Block,
@@ -17,7 +17,6 @@ import {
   undo,
 } from "../src/features/interactive/figure.ts";
 import { SCENES } from "../src/features/interactive/scenes.ts";
-import { SHOWCASE, showcaseLayers } from "../src/features/marketplace/catalog.ts";
 
 const log = (x: number, y: number, z: number): Block => ({ type: "log", x, y, z });
 
@@ -67,21 +66,20 @@ describe("interactive items", () => {
         assert(existsSync(`src/features/interactive/models/${part.file}.glb`), part.file);
   });
 
-  it("ships a preview for every scene outside the marketplace", () => {
+  it("ships a preview for every scene", () => {
     for (const id of Object.keys(SCENES))
-      if (/^(block|service|compass)/.test(id))
-        assert(existsSync(`public/images/models/${id}-480.webp`), id);
+      assert(existsSync(`public/images/models/${id}-480.webp`), id);
   });
 
-  it("covers all 19 first-tier cards and ships their layers", () => {
-    const covered = SHOWCASE.filter((entry) => entry.item);
-    assert.equal(covered.length, 19);
-    assert(covered.every((entry) => entry.tier === 1));
-    for (const { item } of covered) {
-      const { underlay, overlay } = showcaseLayers(item!);
-      for (const layer of [underlay, overlay])
-        for (const source of layer?.srcSet.split(", ") ?? [])
-          assert(existsSync(`public${source.split(" ")[0]}`), source);
-    }
+  it("keeps the marketplace static", () => {
+    const sources = [
+      ...readdirSync("src/features/marketplace").map((name) => `src/features/marketplace/${name}`),
+      ...readdirSync("src/routes")
+        .filter((name) => name.startsWith("marketplace"))
+        .map((name) => `src/routes/${name}`),
+    ];
+    assert(sources.length > 3);
+    for (const source of sources)
+      assert(!/features\/interactive|item3d/.test(readFileSync(source, "utf8")), source);
   });
 });

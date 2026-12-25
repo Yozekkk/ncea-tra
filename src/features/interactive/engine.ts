@@ -4,19 +4,15 @@
  * Кадры рисуются только по запросу, в покое цикла отрисовки нет.
  */
 import {
-  AmbientLight,
   Box3,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   type Material,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
-  MeshLambertMaterial,
   type Object3D,
   PerspectiveCamera,
   PlaneGeometry,
@@ -36,10 +32,25 @@ const MAX_PIXELS = 1_800_000;
 const SPARE_MODELS = 6;
 
 /* ---------- Модели ---------- */
-export type Model = { geometry: BufferGeometry; material: MeshLambertMaterial };
+export type Model = { geometry: BufferGeometry; material: MeshBasicMaterial };
 type ModelFile = Map<string, Model>;
 type CacheEntry = { promise: Promise<ModelFile>; users: number };
 const cache = new Map<string, CacheEntry>();
+
+/**
+ * Освещение как в игре: у каждой стороны блока своя постоянная яркость, источников света нет.
+ * Поэтому верх блока показывает текстуру ровно в тех цветах, в которых она нарисована.
+ * Плоские предметы игра рисует без затенения лицевой стороны.
+ */
+function faceShades(normals: BufferAttribute, flat: boolean) {
+  const colors = new Float32Array(normals.count * 3);
+  for (let index = 0; index < normals.count; index += 1) {
+    const [x, y, z] = [normals.getX(index), normals.getY(index), normals.getZ(index)];
+    const shade = x * x * 0.6 + y * y * (y > 0 ? 1 : 0.5) + z * z * (flat ? 1 : 0.8);
+    colors.fill(Math.min(1, shade) ** 2.2, index * 3, index * 3 + 3);
+  }
+  return new BufferAttribute(colors, 3);
+}
 
 /** Разворачивает сжатые координаты и вписывает масштаб узла: так модель годится и для instancing. */
 function toModel(mesh: Mesh): Model {
@@ -57,8 +68,12 @@ function toModel(mesh: Mesh): Model {
   geometry.setAttribute("position", new BufferAttribute(positions, 3));
   for (const name of ["normal", "uv"]) geometry.setAttribute(name, source.getAttribute(name));
   geometry.setIndex(source.getIndex());
-  const { map } = mesh.material as MeshLambertMaterial;
-  return { geometry, material: new MeshLambertMaterial({ map }) };
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox!;
+  const normals = geometry.getAttribute("normal") as BufferAttribute;
+  geometry.setAttribute("color", faceShades(normals, max.z - min.z <= 2));
+  const { map } = mesh.material as MeshBasicMaterial;
+  return { geometry, material: new MeshBasicMaterial({ map, vertexColors: true }) };
 }
 
 async function loadFile(file: string): Promise<ModelFile> {
@@ -111,10 +126,6 @@ let frame = 0;
 const stages = new Set<Stage>();
 
 const world = new Scene();
-world.add(new HemisphereLight(0xffffff, 0xb6b2c4, 1.7), new AmbientLight(0xffffff, 0.35));
-const sun = new DirectionalLight(0xffffff, 1.9);
-sun.position.set(-6, 10, 8);
-world.add(sun);
 
 function getRenderer() {
   if (renderer) return renderer;

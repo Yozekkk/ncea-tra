@@ -83,7 +83,7 @@ function HomePage() {
               sizes="(max-width: 820px) min(100vw - 32px, 380px), 560px"
               alt=""
               width={1120}
-              height={1020}
+              height={950}
               fetchPriority="high"
               draggable={false}
             />

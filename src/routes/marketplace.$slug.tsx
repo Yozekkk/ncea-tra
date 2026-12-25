@@ -1,4 +1,3 @@
-import { InteractiveItem, ItemControl } from "@/features/interactive/InteractiveItem";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -9,7 +8,6 @@ import { getShowcase, showcaseImage } from "@/features/marketplace/catalog";
 import {
   formatListingDate,
   ListingArtwork,
-  useListingItem,
   ListingOwnerActions,
   useListingPalette,
   marketplaceKeys,
@@ -114,21 +112,16 @@ function ListingPage() {
               Открыть маркетплейс
             </Link>
           </div>
-          <InteractiveItem scene="block-chest" name="Сундук" className="status-item">
-            <img src="/images/models/block-chest-480.webp" alt="" width={480} height={480} />
-          </InteractiveItem>
+          <img src="/images/models/block-chest-480.webp" alt="" width={480} height={480} />
         </section>
       </CommunityShell>
     );
   return <ListingDetail item={listing.data} />;
 }
 
-const COVER_SIZES = "(max-width: 820px) calc(100vw - 32px), 580px";
-
 function ListingDetail({ item }: { item: MarketplaceListing }) {
   const showcase = item.listing_source === "agency" ? getShowcase(item.slug) : undefined;
   const palette = useListingPalette(item);
-  const figure = useListingItem(item, COVER_SIZES);
   const gallery = item.image_url ? [] : (item.marketplace_listing_images?.slice(1) ?? []);
   return (
     <CommunityShell>
@@ -139,17 +132,13 @@ function ListingDetail({ item }: { item: MarketplaceListing }) {
         </Link>
         <article className="listing-detail" style={palette.style}>
           <div className="listing-gallery">
-            <div className="listing-cover-box">
-              <ListingArtwork
-                listing={item}
-                item={figure}
-                className={showcase ? "listing-cover" : "listing-cover listing-cover-uploaded"}
-                priority
-                sizes={COVER_SIZES}
-                onLoad={palette.onArtworkLoad}
-              />
-              <ItemControl item={figure} name={item.title} />
-            </div>
+            <ListingArtwork
+              listing={item}
+              className={showcase ? "listing-cover" : "listing-cover listing-cover-uploaded"}
+              priority
+              sizes="(max-width: 820px) calc(100vw - 32px), 580px"
+              onLoad={palette.onArtworkLoad}
+            />
             {gallery.map((image) =>
               image.signed_url ? (
                 <img

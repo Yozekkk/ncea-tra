@@ -40,21 +40,6 @@ const service = (node: string, ...parts: ModelPart[]): SceneSpec => ({
   frame: CENTER,
 });
 
-/** Обложки услуг: надпись сверху слева, предмет справа снизу. */
-const cover = (file: string, yaw: number, pitch: number, size = 0.76): SceneSpec => ({
-  parts: [{ file }],
-  yaw,
-  pitch,
-  frame: { x: 0.615, y: 0.64, size },
-});
-/** Обложки Best*: предмет по центру над плашкой с названием. */
-const product = (file: string, yaw: number, pitch: number, x: number, y: number, size: number) => ({
-  parts: [{ file }],
-  yaw,
-  pitch,
-  frame: { x, y, size },
-});
-
 export const SCENES = {
   "block-log": single("log"),
   "block-chest": single("chest"),
@@ -90,30 +75,6 @@ export const SCENES = {
     { ...block("axe"), at: [5.5, 21.5, 9], turn: [0, 12, 0] },
     { ...block("rocket"), at: [12.5, 24, 4] },
   ),
-
-  robot: cover("robot", -28, 14),
-  buildorder: cover("buildorder", -58, 14),
-  backpack: cover("backpack", -38, 14),
-  website: cover("website", -30, 6),
-  brushes: cover("brushes", -14, 4),
-  bot: cover("bot", -38, 4),
-  forum: cover("forum", -30, 6),
-  landscape: cover("landscape", 38, 24),
-  server: cover("server", -32, 12),
-  translate: cover("translate", -26, 8, 0.82),
-  phone: {
-    parts: [{ file: "phone", turn: [0, 0, -10] }],
-    yaw: -28,
-    pitch: 8,
-    frame: { x: 0.64, y: 0.67, size: 0.66 },
-  },
-  keyboard: cover("keyboard", 32, 34, 0.8),
-  board: cover("board", -28, 6),
-  kassa: product("kassa", -24, 24, 0.5, 0.41, 0.72),
-  airchest: product("airchest", -32, 22, 0.5, 0.42, 0.72),
-  alchemist: product("alchemist", -28, 8, 0.5, 0.4, 0.68),
-  gift: product("gift", -45, 24, 0.5, 0.4, 0.66),
-  stacker: product("stacker", -36, 24, 0.5, 0.41, 0.72),
 } as const satisfies Record<string, SceneSpec>;
 
 export type SceneId = keyof typeof SCENES;

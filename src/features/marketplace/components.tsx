@@ -26,12 +26,7 @@ import {
   updateListing,
   uploadListingImages,
 } from "./api";
-import {
-  type InteractiveItemApi,
-  ItemControl,
-  useInteractiveItem,
-} from "@/features/interactive/InteractiveItem";
-import { getShowcase, showcaseImage, showcaseLayers } from "./catalog";
+import { getShowcase, showcaseImage } from "./catalog";
 import { categoryPalette, paletteFromImage, type CardPalette } from "./palette";
 import { getListingPrice } from "./pricing";
 import {
@@ -82,24 +77,14 @@ export function useListingPalette(listing: MarketplaceListing) {
   };
 }
 
-/** Живой предмет обложки. У загруженных картинок и чужих объявлений его нет. */
-export function useListingItem(listing: MarketplaceListing, sizes = CARD_SIZES) {
-  const uploaded = listing.image_url || listing.marketplace_listing_images?.[0]?.signed_url;
-  const entry =
-    !uploaded && listing.listing_source === "agency" ? getShowcase(listing.slug)?.item : undefined;
-  return useInteractiveItem(entry?.scene, entry && { ...showcaseLayers(entry), sizes });
-}
-
 export function ListingArtwork({
   listing,
-  item,
   className,
   priority = false,
   sizes = CARD_SIZES,
   onLoad,
 }: {
   listing: MarketplaceListing;
-  item?: InteractiveItemApi;
   className?: string;
   /** Обложка на первом экране: грузится сразу, а не лениво. */
   priority?: boolean;
@@ -126,29 +111,22 @@ export function ListingArtwork({
   return (
     <div className={className}>
       {source && attempt !== "failed" ? (
-        <span
-          ref={item?.hostRef}
-          className="item3d item3d-cover"
-          data-enabled={item?.enabled || undefined}
-        >
-          <img
-            key={attempt}
-            draggable={item?.enabled ? false : undefined}
-            ref={image}
-            src={source}
-            srcSet={artwork?.srcSet}
-            sizes={artwork ? sizes : undefined}
-            alt={showcase?.alt ?? cover?.alt_text ?? listing.title}
-            width={560}
-            height={560}
-            crossOrigin={uploaded && attempt === "cors" ? "anonymous" : undefined}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-            decoding="async"
-            onLoad={(event) => handleLoad.current?.(event.currentTarget)}
-            onError={() => setAttempt(uploaded && attempt === "cors" ? "plain" : "failed")}
-          />
-        </span>
+        <img
+          key={attempt}
+          ref={image}
+          src={source}
+          srcSet={artwork?.srcSet}
+          sizes={artwork ? sizes : undefined}
+          alt={showcase?.alt ?? cover?.alt_text ?? listing.title}
+          width={560}
+          height={560}
+          crossOrigin={uploaded && attempt === "cors" ? "anonymous" : undefined}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          onLoad={(event) => handleLoad.current?.(event.currentTarget)}
+          onError={() => setAttempt(uploaded && attempt === "cors" ? "plain" : "failed")}
+        />
       ) : (
         <span className="listing-placeholder-copy">
           <ImagePlus aria-hidden="true" />
@@ -186,50 +164,42 @@ export function ListingCard({
   const isAgency = listing.listing_source === "agency";
   const Title = ownerView ? "h2" : "h3";
   const palette = useListingPalette(listing);
-  const item = useListingItem(listing);
   return (
-    <div className="listing-item">
-      <Link
-        to="/marketplace/$slug"
-        params={{ slug: listing.slug }}
-        draggable={false}
-        className={`listing-card ${isAgency ? "listing-card-agency" : "listing-card-user"}`}
-        style={palette.style}
-      >
-        <ListingArtwork
-          listing={listing}
-          item={item}
-          className="listing-media"
-          priority={priority}
-          onLoad={palette.onArtworkLoad}
-        />
-        <div className="listing-card-body">
-          <div className="listing-card-kicker">
-            <span>{listing.marketplace_categories?.name}</span>
-            {listing.promotion_eligible ? (
-              <span className="listing-promotion">
-                <Flame aria-hidden="true" /> Серия {listing.effective_streak}
-              </span>
-            ) : null}
-            {ownerView ? <StatusBadge status={listing.status} /> : null}
-          </div>
-          <Title>{listing.title}</Title>
-          <p>{listing.short_description}</p>
-          <span className="listing-seller">
-            {isAgency
-              ? "От агентства NCEA"
-              : `${listing.profiles?.username ?? "Участник NCEA"}, ${formatListingDate(listing.created_at)}`}
-          </span>
-          <div className="listing-card-footer">
-            <strong>{getListingPrice(listing).label}</strong>
-            <span className="listing-card-action">Подробнее</span>
-          </div>
+    <Link
+      to="/marketplace/$slug"
+      params={{ slug: listing.slug }}
+      className={`listing-card ${isAgency ? "listing-card-agency" : "listing-card-user"}`}
+      style={palette.style}
+    >
+      <ListingArtwork
+        listing={listing}
+        className="listing-media"
+        priority={priority}
+        onLoad={palette.onArtworkLoad}
+      />
+      <div className="listing-card-body">
+        <div className="listing-card-kicker">
+          <span>{listing.marketplace_categories?.name}</span>
+          {listing.promotion_eligible ? (
+            <span className="listing-promotion">
+              <Flame aria-hidden="true" /> Серия {listing.effective_streak}
+            </span>
+          ) : null}
+          {ownerView ? <StatusBadge status={listing.status} /> : null}
         </div>
-      </Link>
-      <div className="listing-item-control">
-        <ItemControl item={item} name={listing.title} />
+        <Title>{listing.title}</Title>
+        <p>{listing.short_description}</p>
+        <span className="listing-seller">
+          {isAgency
+            ? "От агентства NCEA"
+            : `${listing.profiles?.username ?? "Участник NCEA"}, ${formatListingDate(listing.created_at)}`}
+        </span>
+        <div className="listing-card-footer">
+          <strong>{getListingPrice(listing).label}</strong>
+          <span className="listing-card-action">Подробнее</span>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

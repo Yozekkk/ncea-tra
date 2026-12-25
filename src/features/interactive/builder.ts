@@ -13,7 +13,6 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
-  MeshLambertMaterial,
   PlaneGeometry,
   Raycaster,
   Vector2,
@@ -55,7 +54,7 @@ export class HeroStage extends Stage {
   private readonly content = new Group();
   private readonly meshes = new Map<BlockId, InstancedMesh>();
   private readonly ghost: Mesh;
-  private readonly ghostMaterial: MeshLambertMaterial;
+  private readonly ghostMaterial: MeshBasicMaterial;
   private readonly outline: LineSegments;
   private readonly outlineMaterial = new LineBasicMaterial({ color: 0xc93b08 });
   private readonly grid: LineSegments;
@@ -95,8 +94,9 @@ export class HeroStage extends Stage {
       this.own.push(mesh);
     }
     const first = models.get(BLOCKS[0].id)!;
-    this.ghostMaterial = new MeshLambertMaterial({
+    this.ghostMaterial = new MeshBasicMaterial({
       map: first.material.map,
+      vertexColors: true,
       transparent: true,
       opacity: 0.55,
       depthWrite: false,

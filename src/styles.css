@@ -1975,8 +1975,10 @@ body {
   margin-block: 12px 24px;
   color: var(--text-soft);
 }
-.status-item {
+.status-item,
+.status-page > img {
   width: min(34%, 280px);
+  height: auto;
 }
 
 @media (max-width: 640px) {
@@ -2019,7 +2021,8 @@ body {
     flex-direction: column-reverse;
     padding-block: 16px;
   }
-  .status-item {
+  .status-item,
+  .status-page > img {
     width: 128px;
   }
 }
@@ -2202,21 +2205,8 @@ body {
   position: relative;
   display: flex;
   min-width: 0;
-  flex: 1;
   flex-direction: column;
-}
-/* Карточка сдвигается целиком вместе с кнопкой ракурса, которая лежит рядом со ссылкой. */
-.listing-item {
-  position: relative;
-  display: flex;
-  min-width: 0;
   transition: transform 200ms var(--ease);
-}
-.listing-item-control {
-  position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 1;
-  pointer-events: none;
 }
 .listing-card:focus-visible {
   outline-offset: 3px;
@@ -2336,11 +2326,11 @@ body {
     color 160ms ease,
     background-color 160ms ease;
 }
-.listing-item:active:not(:has(.item3d:active, .item3d-reset:active)) {
+.listing-card:active {
   transform: scale(0.985);
 }
 @media (hover: hover) and (pointer: fine) {
-  .listing-item:hover {
+  .listing-card:hover {
     transform: translateY(-3px);
   }
   .listing-card:hover .listing-card-action,
@@ -2406,9 +2396,6 @@ body {
   display: grid;
   align-content: start;
   gap: 8px;
-}
-.listing-cover-box {
-  position: relative;
 }
 .listing-cover {
   position: relative;
@@ -2554,17 +2541,9 @@ body {
   width: 100%;
   height: auto;
 }
-.item3d-cover {
-  height: 100%;
-  border-radius: 0;
-}
-.item3d-cover > img {
-  height: 100%;
-}
 .item3d-live,
 .item3d-mount,
-.item3d-canvas,
-.item3d-live > img {
+.item3d-canvas {
   position: absolute;
   inset: 0;
   display: block;
@@ -2633,7 +2612,7 @@ body {
 }
 .hero-scene {
   position: relative;
-  aspect-ratio: 1120 / 1020;
+  aspect-ratio: 1120 / 950;
   border-radius: var(--panel);
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -2645,6 +2624,13 @@ body {
 }
 /* На широком экране сцена чуть ниже, чтобы вся сборка помещалась в первый экран. */
 @media (min-width: 821px) {
+  .hero-figure {
+    margin-top: -24px;
+  }
+  /* Кнопка стоит левее центра, под нижним углом фигуры, а не под её серединой. */
+  .hero-view-actions {
+    padding-right: 80px;
+  }
   .hero-scene[data-building] {
     aspect-ratio: 1120 / 870;
   }
@@ -2661,7 +2647,6 @@ body {
 .hero-mount {
   pointer-events: none;
 }
-.hero-view-actions,
 .hero-row,
 .hero-palette,
 .hero-modes,
@@ -2672,7 +2657,18 @@ body {
   gap: 8px;
 }
 .hero-view-actions {
-  min-height: 44px;
+  display: flex;
+  min-height: 48px;
+  justify-content: center;
+}
+/* Кнопка ракурса висит сбоку и своим появлением не сдвигает основную. */
+.hero-view-group {
+  position: relative;
+}
+.hero-reset-button {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 8px);
 }
 .hero-view-actions[data-hidden] {
   visibility: hidden;
@@ -2682,7 +2678,8 @@ body {
   gap: 8px;
 }
 .hero-tools button,
-.hero-build-button {
+.hero-build-button,
+.hero-reset-button {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -2701,11 +2698,26 @@ body {
     border-color 160ms ease;
 }
 .hero-tools svg,
-.hero-build-button svg {
+.hero-build-button svg,
+.hero-reset-button svg {
   width: 18px;
   height: 18px;
   flex: none;
   stroke-width: 1.75;
+}
+.hero-view-group button {
+  min-height: 48px;
+}
+.hero-view-group .hero-reset-button {
+  width: 48px;
+  padding: 0;
+}
+.hero-view-group .hero-build-button {
+  padding-inline: 18px;
+  border-color: transparent;
+  color: var(--background);
+  background: var(--foreground);
+  font-size: 16px;
 }
 .hero-tools button[aria-disabled="true"] {
   color: var(--muted-foreground);
@@ -2743,8 +2755,11 @@ body {
 }
 @media (hover: hover) and (pointer: fine) {
   .hero-tools button:not([aria-disabled="true"]):hover,
-  .hero-build-button:hover {
+  .hero-reset-button:hover {
     background: var(--muted);
+  }
+  .hero-view-group .hero-build-button:not(:disabled):hover {
+    background: color-mix(in oklab, var(--foreground) 78%, var(--background));
   }
   .hero-tools .hero-done:hover {
     background: var(--primary-hover);
@@ -2785,8 +2800,7 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .item3d-reset,
-  .listing-item {
+  .item3d-reset {
     transition: none;
   }
 }

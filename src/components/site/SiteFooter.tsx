@@ -74,6 +74,14 @@ export function SiteFooter() {
           Studios или Microsoft. Minecraft является товарным знаком Mojang Studios. Все упомянутые
           товарные знаки принадлежат их владельцам.
         </p>
+        <p className="ref-legal">
+          В 3D-моделях использованы текстуры блоков и предметов из Classic Faithful 64x (2025q1),
+          автор{" "}
+          <a href="https://faithfulpack.net/" target="_blank" rel="noreferrer">
+            Faithful Resource Pack
+          </a>
+          , <a href="/licenses/classic-faithful-64x.txt">лицензия</a>.
+        </p>
       </div>
     </footer>
   );
